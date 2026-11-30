@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Section } from "@/components/Section";
@@ -16,7 +15,7 @@ import { CONTACT, leadership } from "@/lib/content";
 export const metadata: Metadata = {
   title: { absolute: "About Us | Lodestone" },
   description:
-    "Lodestone is an integrated practice serving entrepreneurial owners and families: governance advisory, an operating-partner network, an investment platform, and a multi-family office.",
+    "Lodestone brings together governance, operating leadership, investment capital and family wealth advice for entrepreneurs and their families throughout their lives.",
   alternates: { canonical: "/about" },
   openGraph: {
     title: "About Lodestone",
@@ -46,10 +45,10 @@ export default function AboutPage() {
           <Container className="relative z-10 flex flex-col gap-6 py-24 md:py-28">
             
             <h1 className="max-w-3xl font-serif text-display-1 font-semibold text-ivory">
-              About Lodestone
+              A relationship for the journey of ownership.
             </h1>
             <p className="max-w-2xl font-sans text-lg leading-relaxed text-ivory/80">
-              A connected guide through some of the most important decisions in your business, your wealth and your family’s life.
+              We help entrepreneurs become better owners, investors and stewards. Wherever you are in that journey, Lodestone connects you with the people, expertise and capital to help you make the decisions that matter.
             </p>
           </Container>
         </section>
@@ -58,18 +57,14 @@ export default function AboutPage() {
         <Section tone="light">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-4">
-              <SectionHeading title="Our story" />
+              <SectionHeading title="Built around the entrepreneur" />
             </div>
             <div className="flex flex-col gap-6 lg:col-span-8">
               <p className="max-w-2xl font-sans text-[1.05rem] leading-relaxed text-charcoal/75">
-                Lodestone Global has worked in the private-company board market since {CONTACT.founded}.
-                That specialization is the foundation of everything else. Owners came to us to build
-                and strengthen boards, and those relationships surfaced the same questions again and
-                again: how to scale the business, how to allocate the capital it produced, and how to
-                steward the wealth that followed.
+                When we founded Lodestone Global in {CONTACT.founded}, our focus was building high-performing boards for private companies. Working closely with owners taught us that many of their most consequential decisions extended well beyond the boardroom. They needed help executing strategy, finding exceptional people, allocating capital and preparing their families for the future.
               </p>
               <p className="max-w-2xl font-sans text-[1.05rem] leading-relaxed text-charcoal/75">
-                A strong board can identify what a business needs to do next, but it cannot supply every capability to execute it. Growth creates new demands for leadership and capital. Success then raises a different set of questions about investing, family and the life an owner wants to live. We built Lodestone around those connections, so the relationships and expertise developed at one stage can help you at the next.
+                We built the broader Lodestone ecosystem around those needs. Governance through Lodestone Global, operating leadership through E3 Scale Network, investments through Lodestone Capital and family wealth advice through Lodestone Family Advisors. Each has a distinct mandate, but they share a purpose: helping entrepreneurs realize the potential of what they have built and what they want to build next.
               </p>
             </div>
           </div>
