@@ -93,7 +93,7 @@ export default function AboutPage() {
           <div className="flex flex-col gap-12">
             <SectionHeading
               title="Our people"
-              description="Meet the people across the Lodestone ecosystem, bringing together governance, operating, investment and family office experience."
+              description="One connected team, bringing together governance, operating, investment and family office experience. Select a person to explore their profile."
             />
             <Leadership />
           </div>

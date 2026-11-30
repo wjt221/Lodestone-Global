@@ -535,8 +535,8 @@ const nextConfig = {
       { source: "/lodestone-family-advisors", destination: "/family-advisors", permanent: true },
       // Team / leadership -> About
       { source: "/team", destination: "/about", permanent: true },
-      { source: "/williamtenenbaum", destination: "/about", permanent: true },
-      { source: "/marissalevin", destination: "/about", permanent: true },
+      { source: "/williamtenenbaum", destination: "/about/people/william-tenenbaum", permanent: true },
+      { source: "/marissalevin", destination: "/about/people/marissa-levin", permanent: true },
       // Legal
       { source: "/privacy-policy", destination: "/privacy", permanent: true },
       // ---------------------------------------------------------------
@@ -572,8 +572,8 @@ const nextConfig = {
       { source: "/compensation-summary-thank-you", destination: "/research", permanent: true },
       { source: "/devinschain", destination: "/about", permanent: true },
       { source: "/dottieschindlinger", destination: "/about", permanent: true },
-      { source: "/lynnclarke", destination: "/about", permanent: true },
-      { source: "/kenmunkacy", destination: "/about", permanent: true },
+      { source: "/lynnclarke", destination: "/about/people/lynn-clarke", permanent: true },
+      { source: "/kenmunkacy", destination: "/about/people/ken-munkacy", permanent: true },
       { source: "/jordanglatt", destination: "/about", permanent: true },
       { source: "/alliance", destination: "/governance-advisory", permanent: true },
       { source: "/plans-pricing", destination: "/contact", permanent: true },
