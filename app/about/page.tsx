@@ -6,8 +6,7 @@ import { Section } from "@/components/Section";
 import { Container } from "@/components/Container";
 import { SectionHeading } from "@/components/SectionHeading";
 import { BackgroundPhoto } from "@/components/BackgroundPhoto";
-import { practices } from "@/lib/ecosystem-content";
-import Image from "next/image";
+import { EcosystemFlywheel } from "@/components/EcosystemFlywheel";
 import { Leadership } from "@/components/Leadership";
 import { photos } from "@/components/photos";
 import { JsonLd } from "@/components/JsonLd";
@@ -50,7 +49,7 @@ export default function AboutPage() {
               About Lodestone
             </h1>
             <p className="max-w-2xl font-sans text-lg leading-relaxed text-ivory/80">
-              Since {CONTACT.founded}, we have worked alongside entrepreneurs, business owners and families. Four specialized businesses, one shared commitment to helping people realize their potential.
+              A connected guide through some of the most important decisions in your business, your wealth and your family’s life.
             </p>
           </Container>
         </section>
@@ -70,22 +69,13 @@ export default function AboutPage() {
                 steward the wealth that followed.
               </p>
               <p className="max-w-2xl font-sans text-[1.05rem] leading-relaxed text-charcoal/75">
-                We built complementary capabilities around those questions. Today, our work spans boards, operating leadership, investments and family wealth. Each business has its own mandate and expertise; together they bring a broader perspective to the decisions owners face. Clients choose the services that fit their needs, through separate engagements.
+                A strong board can identify what a business needs to do next, but it cannot supply every capability to execute it. Growth creates new demands for leadership and capital. Success then raises a different set of questions about investing, family and the life an owner wants to live. We built Lodestone around those connections, so the relationships and expertise developed at one stage can help you at the next.
               </p>
             </div>
           </div>
         </Section>
 
-        {/* ECOSYSTEM */}
-        <Section id="ecosystem" tone="parchment">
-          <div className="flex flex-col gap-12">
-            <SectionHeading
-              title="From operator to steward."
-              description="Four specialized businesses, supporting entrepreneurs as they build companies, allocate capital and decide what comes next. The journey is rarely linear."
-            />
-            <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">{[{stage:"Govern",name:"Lodestone Global",href:"/lodestone-global",logo:{src:"/logo/lodestone-global-horizontal-navy.png",width:1000,height:287},summary:"High-Performing Board Experts."},{stage:"Scale",...practices.e3,summary:"Embedded operating leadership and aligned value creation."},{stage:"Compound",...practices.capital,summary:"Proprietary investments, operating expertise and patient capital."},{stage:"Steward",...practices.lfa,summary:"A boutique investment office for entrepreneurial families."}].map(b=><Link key={b.stage} href={b.href} className="flex flex-col gap-5 border-t border-charcoal/20 pt-6"><span className="text-lg font-medium">{b.stage}</span><Image src={b.logo.src} alt={b.name} width={b.logo.width} height={b.logo.height} className="h-14 w-auto max-w-[190px] object-contain object-left"/><p className="text-base leading-relaxed">{b.summary}</p><span className="text-sm underline">Explore {b.name}</span></Link>)}</div>
-          </div>
-        </Section>
+        <EcosystemFlywheel />
 
         {/* HOW WE WORK */}
         <Section tone="light">
