@@ -146,6 +146,8 @@ export function ClientLogoBar(){
 // Public Google Business Profile review excerpts, retrieved Nov 30, 2026. Author names unavailable; never infer identity.
 const googleReviewsUrl = "https://www.google.com/maps/search/?api=1&query=Lodestone%20Global&query_place_id=ChIJo9roPpKZw4kRfo36vpyxb9s";
 const googleReviews = [
+  // Katie Jeremiah: verbatim opening sentence from owner's supplied Google review screenshot.
+  {"quote":"Lodestone Global has been instrumental in helping us build an advisory board that is driving results we didn't think were possible.","name":"Katie Jeremiah","role":"","source":"Google review"},
   {
     "quote": "Lodestone Global was awesome to work with.",
     "name": "",
@@ -223,7 +225,7 @@ export function ClientTestimonials(){
  <div className="grid items-center">
  {quotes.map((item,i)=><figure key={i} aria-hidden={i!==active} className={`col-start-1 row-start-1 flex flex-col justify-center ${i===active?"lg-quote-in":"invisible pointer-events-none"}`}>
  <blockquote className="mx-auto max-w-4xl text-[clamp(1.2rem,2.1vw,1.85rem)] font-normal leading-[1.45] tracking-[-.02em]">“{item.quote}”</blockquote>
- <figcaption className="mt-5">{item.source==="Google review"?<p className="text-base font-medium text-[#d5e3ee]">Google review <span className="font-normal text-[#a8bdcf]">· excerpt</span></p>:<><p className="text-base font-medium">{item.name}</p><p className="mt-1 text-base leading-relaxed text-[#c1cfdd]">{item.role}</p></>}</figcaption>
+ <figcaption className="mt-5">{item.source==="Google review"?<>{item.name&&<p className="text-base font-medium">{item.name}</p>}<p className="text-base font-medium text-[#d5e3ee]">Google review <span className="font-normal text-[#a8bdcf]">· excerpt</span></p></>:<><p className="text-base font-medium">{item.name}</p><p className="mt-1 text-base leading-relaxed text-[#c1cfdd]">{item.role}</p></>}</figcaption>
  </figure>)}
  </div>
  <div className="mt-3 flex justify-center">
