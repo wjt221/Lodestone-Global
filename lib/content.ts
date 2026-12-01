@@ -591,14 +591,6 @@ export const leadership: Leader[] = [
     roles: [{ org: "steward", title: "Chief Technology Officer" }],
   },
   {
-    name: "Nolan Smith",
-    roles: [{ org: "steward", title: "Compliance Manager" }],
-  },
-  {
-    name: "Booker Brancheau",
-    roles: [{ org: "steward", title: "Senior Associate" }],
-  },
-  {
     name: "Eva Creixell",
     photo: "/team/eva-creixell.jpg",
     // Midcontinent, partnering through trust and estate. See Bill van Pelt above.
