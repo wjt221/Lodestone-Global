@@ -486,7 +486,7 @@ export const leadership: Leader[] = [
       { org: "steward", title: "Chairman" },
     ],
     photo: `${WIX_MEDIA}/c3325c_5e6e1d60117749728698bfbe2bbeb52e~mv2.jpg/v1/fill/w_800,h_1000,al_c,q_85/portrait.jpg`,
-    bio: "William Tenenbaum founded Lodestone Global to help private companies build, optimize, and educate high-performing boards. He brings more than two decades of investing and governance experience across private companies, family enterprises, and the public markets, including work as a portfolio manager at a fundamental hedge fund. He studied at NYU Stern and is an active member of YPO.",
+    bio: "William founded Lodestone Global in 2013 to help private businesses establish effective boards, recruit directors and strengthen governance. His interest in governance was shaped by his father, Bernie, a Wharton professor, investor and family business advisor.\n\nBefore founding Lodestone, William spent more than a decade managing investments for hedge funds and family offices. His work with owners and management teams focuses on strategic priorities, profitability and enterprise value. He has served on private company boards across a range of industries and is a graduate of NYU’s Stern School of Business.",
   },
   {
     name: "Sam Tenenbaum",
@@ -499,17 +499,19 @@ export const leadership: Leader[] = [
     // NEEDS CONFIRMATION — is Chief Client Officer still current?
     roles: [{ org: "govern", title: "Chief Client Officer" }],
     photo: `${WIX_MEDIA}/c3325c_5505a5a2e8184b52a4c79c8b7d2380db~mv2.jpg/v1/fill/w_800,h_1000,al_c,q_85/portrait.jpg`,
-    bio: "Marissa Levin serves Lodestone in a consultative capacity as Chief Client Officer. A long-time entrepreneur, speaker, and growth strategist, she is the author of Built to SCALE, on how companies create durable growth through effective advisory boards, and brings deep experience in leadership development and company culture.",
+    bio: "Marissa is an entrepreneur, author and leadership strategist who has advised CEOs on advisory boards, organizational culture and business growth. She founded Information Experts in 1995, growing it from a solo practice into a business with approximately $13 million in revenue before exiting in 2012.\n\nShe subsequently founded Successful Culture and co-founded Successful Culture International. Her books include Built to SCALE, which addresses the role of advisory boards in business growth, and My Company Rocks. She holds a master’s degree in human resources and organizational development and has earned professional coaching credentials.",
   },
   {
     name: "Ken Munkacy",
     roles: [{ org: "govern", title: "Advisor", relationship: "advisor" }],
     // BIO PENDING APPROVAL — no invented career history is shown.
+    bio: "Ken brings more than three decades of experience in real estate investment, development and fund management. His board experience spans public and private companies, family offices and joint ventures across nine countries. He advises leadership teams on strategy, operational improvements, investment risk and sustainable growth.\n\nHis career includes senior positions at Kingbird Investment Management, GID Investment Advisors, GE Capital, Starwood Capital and other investment and operating businesses. He has lectured on real estate at leading universities and earned a BA in Economics and Government from Franklin & Marshall College and a Master of City Planning from the University of Pennsylvania, with a concentration in real estate development and finance at Wharton.",
   },
   {
     name: "Lynn Clarke",
     roles: [{ org: "govern", title: "Advisor", relationship: "advisor" }],
     // BIO PENDING APPROVAL
+    bio: "Lynn is an independent director and former CEO with experience in consumer products, family businesses, digital commerce, distribution and manufacturing. She has served on more than ten boards and led three companies as CEO, including private equity-backed businesses and a global e-commerce company she acquired and later sold.\n\nHer executive background includes branding, operations and general management at PepsiCo and General Mills. Her board experience includes Nielsen-Massey Flavorings, Abarta Coca-Cola Beverages, A. Duie Pyle and Martin Preferred Foods. Her work emphasizes profitable growth through customer insight, brand development and digital innovation. She has also spoken on family business governance and digital disruption at business schools and director education programs.",
   },
   {
     name: "Ryan Niles",
