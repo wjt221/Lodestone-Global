@@ -623,16 +623,20 @@ function relationshipRank(role: LeaderRole): number {
  * exist is the mismatch search engines cross-check against LinkedIn. What
  * changed is what the page shows, not what the site claims.
  *
- * Order is by relationship, not alphabetical: staff, then people employed by a
- * partner firm, then advisors. Within each the source order is preserved, which
- * keeps principals near the top. `relationship` only sorts the list now -- the
- * page shows name and title and nothing else, so nothing there says who is
- * employed where.
+ * The first eight names follow the owner’s requested leadership order.
+ * Remaining entries retain their previous relative display order.
  */
 export function leadershipRoster(): { leader: Leader; role: LeaderRole }[] {
   return leadership
     .map((leader) => ({ leader, role: leader.roles[0] }))
-    .sort((a, b) => relationshipRank(a.role) - relationshipRank(b.role));
+    .sort((a, b) => {
+      const priority = ["William Tenenbaum", "Alex Harris", "Tyler Errickson", "Adam Eiseman", "Sam Tenenbaum", "Marissa Levin", "Andrew Halliday", "Dan Levin"];
+      const rank = (name: string) => {
+        const i = priority.indexOf(name);
+        return i < 0 ? priority.length : i;
+      };
+      return rank(a.leader.name) - rank(b.leader.name) || relationshipRank(a.role) - relationshipRank(b.role);
+    });
 }
 
 /**
