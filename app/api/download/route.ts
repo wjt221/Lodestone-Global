@@ -10,7 +10,7 @@ export const runtime = "nodejs";
  * unexpired download token. The file is never publicly addressable.
  */
 export async function GET(req: Request) {
-  if (!process.env.BLOB_READ_WRITE_TOKEN || !process.env.DOWNLOAD_SIGNING_SECRET) {
+  if (!(process.env.BLOB_STORE_ID || process.env.BLOB_READ_WRITE_TOKEN) || !process.env.DOWNLOAD_SIGNING_SECRET) {
     return NextResponse.json({ error: "Downloads are not configured." }, { status: 503 });
   }
 
@@ -26,7 +26,9 @@ export async function GET(req: Request) {
   }
 
   const fileKey = payload.kind === "free" ? edition.freeFileKey : edition.fileKey;
-  const result = await get(fileKey, { access: "private" });
+  let result: Awaited<ReturnType<typeof get>>;
+  try { result = await get(fileKey, { access: "private" }); }
+  catch { return NextResponse.json({ error: "Report file is temporarily unavailable." }, { status: 503 }); }
   if (!result || result.statusCode !== 200 || !result.stream) {
     return NextResponse.json({ error: "Report file is unavailable." }, { status: 404 });
   }

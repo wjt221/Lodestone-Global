@@ -59,7 +59,7 @@ function edition(
     slug,
     purchaseUrl: `${STORE}/${slug}`,
     stripePriceId: opts.stripePriceId,
-    fileKey: `reports/${slug}.pdf`,
+    fileKey: `${year} Private Company Board Compensation Survey (CONFIDENTIAL).pdf`,
     freeFileKey: `reports/${slug}-summary.pdf`,
     coverImage,
     editionOrdinal,

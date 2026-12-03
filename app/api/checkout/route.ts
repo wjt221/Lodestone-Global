@@ -21,7 +21,7 @@ export async function POST(req: Request) {
   try {
     if(live){
       const webhookSecret=base==="https://preview.lodestoneglobal.com"?process.env.REPORTS_PREVIEW_WEBHOOK_SECRET:process.env.STRIPE_WEBHOOK_SECRET;
-      if(!webhookSecret || !process.env.RESEND_API_KEY || !process.env.BLOB_READ_WRITE_TOKEN || !process.env.DOWNLOAD_SIGNING_SECRET) throw new Error("Fulfillment configuration missing");
+      if(!webhookSecret || !process.env.RESEND_API_KEY || !(process.env.BLOB_STORE_ID || process.env.BLOB_READ_WRITE_TOKEN) || !process.env.DOWNLOAD_SIGNING_SECRET) throw new Error("Fulfillment configuration missing");
       await head(edition.fileKey);
     }
     const stripe=new Stripe(key);

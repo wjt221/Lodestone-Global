@@ -2,6 +2,8 @@ import { timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { head } from "@vercel/blob";
+import { createDownloadToken } from "@/lib/downloadToken";
+import { GET as downloadReport } from "@/app/api/download/route";
 import { reportEditions } from "@/lib/reports";
 
 export const runtime = "nodejs";
@@ -19,17 +21,25 @@ export async function POST(req: Request) {
   }
   const result: Record<string,unknown> = {
     resendConfigured: !!process.env.RESEND_API_KEY,
-    privateStorageConfigured: !!process.env.BLOB_READ_WRITE_TOKEN,
+    privateStorageConfigured: !!(process.env.BLOB_STORE_ID || process.env.BLOB_READ_WRITE_TOKEN),
     signingConfigured: !!process.env.DOWNLOAD_SIGNING_SECRET,
     previewWebhookConfigured: !!process.env.REPORTS_PREVIEW_WEBHOOK_SECRET,
     stripeLiveKeyConfigured: !!process.env.STRIPE_SECRET_KEY?.startsWith("sk_live_"),
     publicOriginConfigured: !!process.env.REPORTS_PUBLIC_ORIGIN,
     liveCheckoutEnabled: process.env.REPORTS_LIVE_CHECKOUT === "true",
   };
-  if(process.env.BLOB_READ_WRITE_TOKEN){
+  if(process.env.BLOB_STORE_ID || process.env.BLOB_READ_WRITE_TOKEN){
     result.availableReports = (await Promise.all(reportEditions.map(async edition => {
       try{await head(edition.fileKey);return edition.year;}catch{return null;}
     }))).filter(Boolean);
+    try {
+      const token = createDownloadToken(reportEditions[0].slug, "paid", 300);
+      const response = await downloadReport(new Request("https://preview.lodestoneglobal.com/api/download?token=" + encodeURIComponent(token)));
+      const reader = response.body?.getReader();
+      const first = reader ? await reader.read() : undefined;
+      result.signedPdfDownload = response.ok && response.headers.get("content-type") === "application/pdf" && !!first?.value && Buffer.from(first.value.subarray(0,5)).toString() === "%PDF-";
+      await reader?.cancel();
+    } catch { result.signedPdfDownload = false; }
   }
   const key=process.env.RESEND_API_KEY;
   if(key){
