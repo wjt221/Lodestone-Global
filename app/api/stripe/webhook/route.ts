@@ -17,7 +17,9 @@ export async function POST(req: Request) {
   if(session.metadata?.store!=="lodestone-research" || session.payment_status!=="paid") return NextResponse.json({received:true});
   const edition=getEditionBySlug(session.metadata?.slug||"");
   const amount=Number(session.metadata?.amountCents);
-  if(!edition || !Number.isSafeInteger(amount) || amount<=0 || session.amount_total!==amount || session.currency!=="usd") return NextResponse.json({error:"Purchase validation failed."},{status:400});
+  const tax=Number(session.metadata?.taxCents);
+  const expectedTax=Math.round(amount*8875/100000);
+  if(!edition || !Number.isSafeInteger(amount) || amount<=0 || !Number.isSafeInteger(tax) || tax!==expectedTax || session.amount_subtotal!==amount || session.total_details?.amount_tax!==tax || session.amount_total!==amount+tax || session.currency!=="usd") return NextResponse.json({error:"Purchase validation failed."},{status:400});
   // Test payments must never unlock real proprietary reports.
   if(!event.livemode) return NextResponse.json({received:true,test:true,delivery:"suppressed"});
   if(process.env.VERCEL_ENV!=="production" || process.env.REPORTS_LIVE_CHECKOUT!=="true") return NextResponse.json({error:"Live fulfillment disabled."},{status:503});
