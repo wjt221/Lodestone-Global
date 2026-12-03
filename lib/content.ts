@@ -76,11 +76,11 @@ export const businesses: Business[] = [
     id: "scale",
     stage: "Scale",
     name: "E3 Scale Network",
-    role: "An operating-partner network for founder-led businesses",
+    role: "Embedded operating leadership and aligned value creation",
     href: "/e3-scale-network",
-    evidence: "For $20M+ founder-led companies. Built on Envision, Execute, Expand",
+    evidence: "Invitation-only membership. Built on Envision, Execute, Expand",
     summary:
-      "E3 pairs founder-led companies with senior Operating Partners who work alongside owners and management to professionalize and scale the business.",
+      "E3 partners with founders and institutional investors to scale businesses rapidly and sustainably through experienced operating leaders, specialist expertise, Compass and an aligned economic model.",
     capabilities: [
       "Senior Operating Partners",
       "Execution systems and management cadence",
@@ -89,23 +89,22 @@ export const businesses: Business[] = [
       "Technology and AI enablement",
     ],
     logo: { src: "/logo/e3-icon-navy.png", width: 700, height: 497 },
-    external: "https://www.e3scale.com",
   },
   {
     id: "compound",
     stage: "Compound",
     name: "Lodestone Capital",
-    role: "A principal-led investment platform",
+    role: "Proprietary investments, operating expertise and patient capital",
     href: "/lodestone-capital",
     evidence: "Invests alongside founders and family offices",
     summary:
-      "Lodestone Capital partners with founder-led and family-owned businesses to support growth, governance, and capital strategy, drawing on the executive relationships built across the wider practice.",
+      "Lodestone Capital invests across five strategies, drawing on proprietary origination, embedded operating expertise, institutional governance and patient family-office capital.",
     capabilities: [
-      "Private equity",
+      "Liquid alternatives",
+      "Private Equity I — tactical opportunities",
+      "Private Equity II — platform building",
       "Real estate",
-      "Select tactical opportunities",
-      "Co-investments",
-      "Founder and family investment opportunities",
+      "E3 Founders Fund",
     ],
     logo: { src: "/logo/lodestone-capital-horizontal-navy.png", width: 1000, height: 383 },
   },
@@ -113,11 +112,11 @@ export const businesses: Business[] = [
     id: "steward",
     stage: "Steward",
     name: "Lodestone Family Advisors",
-    role: "An independent multi-family-office platform",
+    role: "A boutique investment-led family office",
     href: "/family-advisors",
-    evidence: "Single-family-office capability, without building one",
+    evidence: "Dedicated senior investment professional, supported by a team",
     summary:
-      "Lodestone Family Advisors gives entrepreneurial families the capabilities and coordination of a single-family office without having to build every function internally.",
+      "Lodestone Family Advisors acts as an outsourced investment office for entrepreneurial families, coordinating investment relationships and bringing clarity to complex wealth alongside the family CFO.",
     capabilities: [
       "Strategic wealth advisory and investment oversight",
       "Family governance",
@@ -487,10 +486,11 @@ export const leadership: Leader[] = [
       { org: "steward", title: "Chairman" },
     ],
     photo: `${WIX_MEDIA}/c3325c_5e6e1d60117749728698bfbe2bbeb52e~mv2.jpg/v1/fill/w_800,h_1000,al_c,q_85/portrait.jpg`,
-    bio: "William Tenenbaum founded Lodestone Global to help private companies build, optimize, and educate high-performing boards. He brings more than two decades of investing and governance experience across private companies, family enterprises, and the public markets, including work as a portfolio manager at a fundamental hedge fund. He studied at NYU Stern and is an active member of YPO.",
+    bio: "William founded Lodestone Global in 2013 to help private businesses establish effective boards, recruit directors and strengthen governance. His interest in governance was shaped by his father, Bernie, a Wharton professor, investor and family business advisor.\n\nBefore founding Lodestone, William spent more than a decade managing investments for hedge funds and family offices. His work with owners and management teams focuses on strategic priorities, profitability and enterprise value. He has served on private company boards across a range of industries and is a graduate of NYU’s Stern School of Business.",
   },
   {
     name: "Sam Tenenbaum",
+    photo: "/team/sam-tenenbaum.jpg",
     // "Partner" is the seniority title. Relationship is staff, not "affiliate".
     roles: [{ org: "govern", title: "Partner" }],
   },
@@ -499,17 +499,19 @@ export const leadership: Leader[] = [
     // NEEDS CONFIRMATION — is Chief Client Officer still current?
     roles: [{ org: "govern", title: "Chief Client Officer" }],
     photo: `${WIX_MEDIA}/c3325c_5505a5a2e8184b52a4c79c8b7d2380db~mv2.jpg/v1/fill/w_800,h_1000,al_c,q_85/portrait.jpg`,
-    bio: "Marissa Levin serves Lodestone in a consultative capacity as Chief Client Officer. A long-time entrepreneur, speaker, and growth strategist, she is the author of Built to SCALE, on how companies create durable growth through effective advisory boards, and brings deep experience in leadership development and company culture.",
+    bio: "Marissa is an entrepreneur, author and leadership strategist who has advised CEOs on advisory boards, organizational culture and business growth. She founded Information Experts in 1995, growing it from a solo practice into a business with approximately $13 million in revenue before exiting in 2012.\n\nShe subsequently founded Successful Culture and co-founded Successful Culture International. Her books include Built to SCALE, which addresses the role of advisory boards in business growth, and My Company Rocks. She holds a master’s degree in human resources and organizational development and has earned professional coaching credentials.",
   },
   {
     name: "Ken Munkacy",
     roles: [{ org: "govern", title: "Advisor", relationship: "advisor" }],
     // BIO PENDING APPROVAL — no invented career history is shown.
+    bio: "Ken brings more than three decades of experience in real estate investment, development and fund management. His board experience spans public and private companies, family offices and joint ventures across nine countries. He advises leadership teams on strategy, operational improvements, investment risk and sustainable growth.\n\nHis career includes senior positions at Kingbird Investment Management, GID Investment Advisors, GE Capital, Starwood Capital and other investment and operating businesses. He has lectured on real estate at leading universities and earned a BA in Economics and Government from Franklin & Marshall College and a Master of City Planning from the University of Pennsylvania, with a concentration in real estate development and finance at Wharton.",
   },
   {
     name: "Lynn Clarke",
     roles: [{ org: "govern", title: "Advisor", relationship: "advisor" }],
     // BIO PENDING APPROVAL
+    bio: "Lynn is an independent director and former CEO with experience in consumer products, family businesses, digital commerce, distribution and manufacturing. She has served on more than ten boards and led three companies as CEO, including private equity-backed businesses and a global e-commerce company she acquired and later sold.\n\nHer executive background includes branding, operations and general management at PepsiCo and General Mills. Her board experience includes Nielsen-Massey Flavorings, Abarta Coca-Cola Beverages, A. Duie Pyle and Martin Preferred Foods. Her work emphasizes profitable growth through customer insight, brand development and digital innovation. She has also spoken on family business governance and digital disruption at business schools and director education programs.",
   },
   {
     name: "Ryan Niles",
@@ -525,6 +527,7 @@ export const leadership: Leader[] = [
   },
   {
     name: "Andrew Halliday",
+    photo: "/team/andrew-halliday.jpg",
     // Genuinely spans two businesses. This is the kind of thing the grouped,
     // labelled team page shows well and an unlabelled list would hide.
     // CCO confirmed as Chief Compliance Officer (William, 2026-08-20). Worth
@@ -552,6 +555,7 @@ export const leadership: Leader[] = [
   },
   {
     name: "Carolina Morales",
+    photo: "/team/carolina-morales.jpg",
     roles: [{ org: "scale", title: "Project Manager and Executive Assistant" }],
   },
   {
@@ -569,10 +573,12 @@ export const leadership: Leader[] = [
   // ---- Lodestone Family Advisors ----
   {
     name: "Alex Harris",
+    photo: "/team/alex-harris.jpg",
     roles: [{ org: "steward", title: "President and Chief Investment Officer" }],
   },
   {
     name: "Bill van Pelt",
+    photo: "/team/bill-van-pelt.jpg",
     // Employed by Midcontinent, partnering into the ecosystem through trust and
     // estate. NOT LFA staff: `worksFor: Lodestone Family Advisors` would be false.
     // NEEDS CONFIRMATION — exact legal name of the Midcontinent entity, and the
@@ -585,15 +591,8 @@ export const leadership: Leader[] = [
     roles: [{ org: "steward", title: "Chief Technology Officer" }],
   },
   {
-    name: "Nolan Smith",
-    roles: [{ org: "steward", title: "Compliance Manager" }],
-  },
-  {
-    name: "Booker Brancheau",
-    roles: [{ org: "steward", title: "Senior Associate" }],
-  },
-  {
     name: "Eva Creixell",
+    photo: "/team/eva-creixell.jpg",
     // Midcontinent, partnering through trust and estate. See Bill van Pelt above.
     roles: [{ org: "steward", title: "Associate", relationship: "affiliate" }],
   },
@@ -624,16 +623,20 @@ function relationshipRank(role: LeaderRole): number {
  * exist is the mismatch search engines cross-check against LinkedIn. What
  * changed is what the page shows, not what the site claims.
  *
- * Order is by relationship, not alphabetical: staff, then people employed by a
- * partner firm, then advisors. Within each the source order is preserved, which
- * keeps principals near the top. `relationship` only sorts the list now -- the
- * page shows name and title and nothing else, so nothing there says who is
- * employed where.
+ * The first eight names follow the owner’s requested leadership order.
+ * Remaining entries retain their previous relative display order.
  */
 export function leadershipRoster(): { leader: Leader; role: LeaderRole }[] {
   return leadership
     .map((leader) => ({ leader, role: leader.roles[0] }))
-    .sort((a, b) => relationshipRank(a.role) - relationshipRank(b.role));
+    .sort((a, b) => {
+      const priority = ["William Tenenbaum", "Alex Harris", "Tyler Errickson", "Adam Eiseman", "Sam Tenenbaum", "Marissa Levin", "Andrew Halliday", "Dan Levin"];
+      const rank = (name: string) => {
+        const i = priority.indexOf(name);
+        return i < 0 ? priority.length : i;
+      };
+      return rank(a.leader.name) - rank(b.leader.name) || relationshipRank(a.role) - relationshipRank(b.role);
+    });
 }
 
 /**

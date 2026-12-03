@@ -1,77 +1,13 @@
-import Image from "next/image";
+import Link from "next/link";
 import { SafePhoto } from "./SafePhoto";
-import { leadershipRoster } from "@/lib/content";
-
-/**
- * The full team as one roster: every person, one entry, one shape.
- *
- * Two earlier versions are worth not repeating. The first grouped people under
- * four business headings; Lodestone asked for a single team with no indication
- * of who sits in which company. The second split the roster in two -- large
- * arched portraits for the three people with photography, names alone for the
- * other thirteen -- which made a ranking out of nothing but which files
- * happened to exist.
- *
- * So everyone now gets the same small arched tile. Anyone without a photograph
- * yet shows the Lodestone compass on navy, which reads as a brand tile rather
- * than as missing content, and the tiles are deliberately small: at this size a
- * repeated placeholder sits quietly beside the name instead of dominating the
- * section. Dropping a `photo` onto an entry in lib/content.ts swaps that
- * person's compass for their portrait with no change here.
- */
-function CompassTile() {
-  return (
-    <span
-      aria-hidden
-      className="compass-tile absolute inset-0 flex items-center justify-center"
-    >
-      <Image
-        src="/logo/lodestone-global-icon.png"
-        alt=""
-        width={237}
-        height={207}
-        className="h-[52%] w-auto"
-      />
-    </span>
-  );
+import { leadershipRoster,type Leader } from "@/lib/content";
+import { personSlug } from "@/lib/team";
+export function Portrait({leader,large=false}:{leader:Leader;large?:boolean}){
+ const fallback=<div aria-hidden="true" className="absolute inset-0 flex items-center justify-center bg-[#e5ebf0] text-[#627b90]"><span className="font-serif text-[clamp(2rem,5vw,4rem)]">{leader.name.split(" ").map(p=>p[0]).slice(0,2).join("")}</span></div>;
+ const aspect="aspect-[4/5]";
+ return leader.photo?<SafePhoto src={leader.photo} aspect={aspect} sizes={large?"(min-width:1024px) 420px, 70vw":"(min-width:1024px) 25vw, (min-width:640px) 33vw, 45vw"} objectPosition="center top" fallback={fallback} imageClassName="motion-safe:group-hover:scale-[1.025]"/>:<div className={"relative overflow-hidden "+aspect}>{fallback}</div>;
 }
-
-export function Leadership() {
-  const roster = leadershipRoster();
-
-  return (
-    <ul className="grid grid-cols-1 gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
-      {roster.map(({ leader, role }) => (
-        <li key={leader.name} className="group flex items-start gap-4">
-          <div className="w-16 shrink-0 sm:w-[4.5rem]">
-            {leader.photo ? (
-              <SafePhoto
-                src={leader.photo}
-                aspect="aspect-[4/5]"
-                sizes="72px"
-                objectPosition="center top"
-                className="portrait-frame"
-                imageClassName="group-hover:scale-[1.04]"
-                fallback={<CompassTile />}
-              />
-            ) : (
-              <div className="portrait-frame relative aspect-[4/5] overflow-hidden">
-                <CompassTile />
-              </div>
-            )}
-          </div>
-          <div className="flex flex-col gap-1 pt-1">
-            <span className="font-serif text-[1.05rem] leading-snug text-navy">
-              {leader.name}
-            </span>
-            {role.title && (
-              <span className="font-sans text-[0.78rem] leading-relaxed text-charcoal/80">
-                {role.title}
-              </span>
-            )}
-          </div>
-        </li>
-      ))}
-    </ul>
-  );
+export function Leadership(){
+ return <ul className="grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-3 sm:gap-x-8 lg:grid-cols-4 lg:gap-x-10 lg:gap-y-14">
+ {leadershipRoster().map(({leader,role})=><li key={leader.name}><Link href={"/about/people/"+personSlug(leader.name)} className="group block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"><Portrait leader={leader}/><div className="mt-4 flex items-start justify-between gap-2"><div><h3 className="font-serif text-xl leading-tight text-navy md:text-2xl">{leader.name}</h3>{role.title&&<p className="mt-2 text-sm leading-relaxed text-charcoal/80 md:text-base">{role.title}</p>}</div><span aria-hidden="true" className="text-lg text-navy transition-transform group-hover:translate-x-1">↗</span></div><span className="mt-3 inline-block text-sm font-medium text-navy underline decoration-navy/30 underline-offset-4">View profile</span></Link></li>)}</ul>
 }

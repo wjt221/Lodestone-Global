@@ -143,13 +143,52 @@ export function ClientLogoBar(){
 // Client statements transcribed verbatim from the owner's supplied screenshots of the original website.
 // Original roles are retained as shown. Google review excerpts are separately identified;
 // reviewer identities were not available in the retrieved public listing.
-const quotes = [
+// Public Google Business Profile review excerpts, retrieved Nov 30, 2026. Author names unavailable; never infer identity.
+const googleReviewsUrl = "https://www.google.com/maps/search/?api=1&query=Lodestone%20Global&query_place_id=ChIJo9roPpKZw4kRfo36vpyxb9s";
+const googleReviews = [
+  // Katie Jeremiah: verbatim opening sentence from owner's supplied Google review screenshot.
+  {"quote":"Lodestone Global has been instrumental in helping us build an advisory board that is driving results we didn't think were possible.","name":"Katie Jeremiah","role":"","source":"Google review"},
+  {
+    "quote": "Lodestone Global was awesome to work with.",
+    "name": "",
+    "role": "",
+    "source": "Google review"
+  },
+  {
+    "quote": "The most professional Board Advisory institution I have ever interacted with!",
+    "name": "",
+    "role": "",
+    "source": "Google review"
+  },
+  {
+    "quote": "I enjoyed having been engaged by Will and can highly recommend him & his firm!",
+    "name": "",
+    "role": "",
+    "source": "Google review"
+  },
+  {
+    "quote": "Very holistic, thorough, and personal approach to assembling Advisory Boards.",
+    "name": "",
+    "role": "",
+    "source": "Google review"
+  },
+  {
+    "quote": "Excellent service and responsiveness to our multiple board needs… Lodestone was able to source numerous qualified candidates and helped us sort through them to arrive at the best fit.",
+    "name": "",
+    "role": "",
+    "source": "Google review"
+  }
+];
+const clientQuotes = [
  {quote:"Lodestone Global has been absolutely instrumental in the process of creating an Advisory Board for my family business.",name:"Jeff Tapick",role:"President & CEO, Martin Preferred Foods",source:"Client testimonial"},
  {quote:"I want to thank you and your team for an incredible job at taking the lead in board design, development & my first few meetings. There was a lot of work to be done and you forced me to think about things that I otherwise would not have. The result has been outstanding!",name:"Donn Lux",role:"President & CEO, Luxco",source:"Client testimonial"},
  {quote:"I've been part of two boards you put together, and in both cases, we had significant impact on the future performance of the company. Your team does a great job!",name:"Ken Munkacy",role:"Senior Managing Director, Kingbird Properties",source:"Client testimonial"},
  {quote:"Thanks for taking the time to help us think through the future of Zeman and how it relates to the board. Your guidance on strategic issues was invaluable.",name:"Dee Pizer",role:"President, Zeman Homes",source:"Client testimonial"},
  {quote:"You helped us clarify some key issues in our family business in a way that allowed all of us to show up at Thanksgiving.",name:"Jim Adler",role:"CEO, Myron",source:"Client testimonial"},
 ];
+
+// Put short Google excerpts first and interleave existing testimonials thereafter.
+const quotes = [...googleReviews.slice(0,2), ...clientQuotes.flatMap((quote,i)=>i<googleReviews.length-2?[quote,googleReviews[i+2]]:[quote])];
 
 export function ClientTestimonials(){
  const [active,setActive]=useState(0);
@@ -170,28 +209,27 @@ export function ClientTestimonials(){
    const section=sectionRef.current;
    if(!section)return;
    if(!("IntersectionObserver" in window)){setVisible(true);return;}
-   const observer=new IntersectionObserver(entries=>setVisible(entries[0].isIntersecting),{threshold:.25});
+   const observer=new IntersectionObserver(entries=>setVisible(entries[0].isIntersecting),{threshold:.1});
    observer.observe(section);
    return ()=>observer.disconnect();
  },[]);
  useEffect(()=>{
-   if(paused||reduced||!visible)return;
-   const duration=Math.max(7000,Math.min(18000,1800+q.quote.split(/\s+/).length*300));
+   if(paused||hover||focus||reduced||!visible)return;
+   const duration=Math.max(2800,Math.min(5500,1500+q.quote.split(/\s+/).length*100));
    const timer=window.setTimeout(()=>setActive(i=>(i+1)%quotes.length),duration);
    return ()=>window.clearTimeout(timer);
  },[active,paused,hover,focus,reduced,visible,q.quote]);
- const manual=(i:number)=>{setPaused(true);setActive((i+quotes.length)%quotes.length);};
  return <section id="testimonials" ref={sectionRef} aria-label="Client testimonials" aria-roledescription="carousel" onMouseEnter={()=>setHover(true)} onMouseLeave={()=>setHover(false)} onFocusCapture={()=>setFocus(true)} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget))setFocus(false);}} className="relative isolate overflow-hidden bg-gradient-to-br from-[#07192b] via-[#10243a] to-[#25475f] text-white">
- <style>{`@keyframes lg-quote-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}} @media(prefers-reduced-motion:no-preference){.lg-quote-in{animation:lg-quote-in .45s ease-out both}}`}</style>
+ <style>{`@keyframes lg-quote-in{from{opacity:0}to{opacity:1}} @media(prefers-reduced-motion:no-preference){.lg-quote-in{animation:lg-quote-in .25s ease-out both}}`}</style>
  <div className="mx-auto max-w-5xl px-8 py-10 text-center md:px-14 md:py-12">
  <div className="grid items-center">
  {quotes.map((item,i)=><figure key={i} aria-hidden={i!==active} className={`col-start-1 row-start-1 flex flex-col justify-center ${i===active?"lg-quote-in":"invisible pointer-events-none"}`}>
  <blockquote className="mx-auto max-w-4xl text-[clamp(1.2rem,2.1vw,1.85rem)] font-normal leading-[1.45] tracking-[-.02em]">“{item.quote}”</blockquote>
- <figcaption className="mt-5"><p className="text-base font-medium">{item.name}</p><p className="mt-1 text-base leading-relaxed text-[#c1cfdd]">{item.role}</p></figcaption>
+ <figcaption className="mt-5">{item.source==="Google review"?<>{item.name&&<p className="text-base font-medium">{item.name}</p>}<p className="text-base font-medium text-[#d5e3ee]">Google review <span className="font-normal text-[#a8bdcf]">· excerpt</span></p></>:<><p className="text-base font-medium">{item.name}</p><p className="mt-1 text-base leading-relaxed text-[#c1cfdd]">{item.role}</p></>}</figcaption>
  </figure>)}
  </div>
  <div className="mt-3 flex justify-center">
- <div className="flex items-center gap-2">{!reduced&&<button type="button" onClick={()=>setPaused(p=>!p)} aria-label={paused?"Resume testimonials":"Pause testimonials"} className="grid h-8 w-8 place-items-center text-sm text-[#a8bdcf] hover:text-white focus-visible:outline focus-visible:outline-white">{paused?"▶":"Ⅱ"}</button>}{reduced&&<button type="button" onClick={()=>setActive(i=>(i+1)%quotes.length)} className="text-sm underline">Next testimonial</button>}</div>
+ <div className="flex flex-wrap items-center justify-center gap-2"><button type="button" onClick={()=>setActive(i=>(i+quotes.length-1)%quotes.length)} aria-label="Previous testimonial" className="grid h-8 w-8 place-items-center text-lg text-[#a8bdcf] hover:text-white focus-visible:outline focus-visible:outline-white">‹</button>{!reduced&&<button type="button" onClick={()=>setPaused(p=>!p)} aria-label={paused?"Resume testimonials":"Pause testimonials"} className="grid h-8 w-8 place-items-center text-sm text-[#a8bdcf] hover:text-white focus-visible:outline focus-visible:outline-white">{paused?"▶":"Ⅱ"}</button>}<button type="button" onClick={()=>setActive(i=>(i+1)%quotes.length)} aria-label="Next testimonial" className="grid h-8 w-8 place-items-center text-lg text-[#a8bdcf] hover:text-white focus-visible:outline focus-visible:outline-white">›</button><a href={googleReviewsUrl} target="_blank" rel="noopener noreferrer" className="ml-2 text-xs text-[#c1cfdd] underline underline-offset-4 hover:text-white">Read Google reviews ↗</a></div>
  </div>
  </div></section>;
 }

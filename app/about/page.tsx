@@ -1,23 +1,21 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Section } from "@/components/Section";
 import { Container } from "@/components/Container";
 import { SectionHeading } from "@/components/SectionHeading";
 import { BackgroundPhoto } from "@/components/BackgroundPhoto";
-import { EcosystemList } from "@/components/EcosystemList";
+import { EcosystemFlywheel } from "@/components/EcosystemFlywheel";
 import { Leadership } from "@/components/Leadership";
-import { CTASection } from "@/components/CTASection";
 import { photos } from "@/components/photos";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbJsonLd, personJsonLd } from "@/lib/seo";
-import { howWeWork, CONTACT, leadership } from "@/lib/content";
+import { CONTACT, leadership } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: "About",
+  title: { absolute: "About Us | Lodestone" },
   description:
-    "Lodestone is an integrated practice serving entrepreneurial owners and families: governance advisory, an operating-partner network, an investment platform, and a multi-family office.",
+    "Lodestone brings together governance, operating leadership, investment capital and family wealth advice for entrepreneurs and their families throughout their lives.",
   alternates: { canonical: "/about" },
   openGraph: {
     title: "About Lodestone",
@@ -47,12 +45,10 @@ export default function AboutPage() {
           <Container className="relative z-10 flex flex-col gap-6 py-24 md:py-28">
             
             <h1 className="max-w-3xl font-serif text-display-1 font-semibold text-ivory">
-              About Lodestone Global
+              A relationship for the journey of ownership.
             </h1>
             <p className="max-w-2xl font-sans text-lg leading-relaxed text-ivory/80">
-              Lodestone began in the boardroom. Since {CONTACT.founded}, the practice has helped
-              private and family-owned companies build the governance they need, and it has grown
-              into an integrated set of capabilities around a single trusted relationship.
+              We help entrepreneurs become better owners, investors and stewards. Wherever you are in that journey, Lodestone connects you with the people, expertise and capital to help you make the decisions that matter.
             </p>
           </Container>
         </section>
@@ -61,43 +57,27 @@ export default function AboutPage() {
         <Section tone="light">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-4">
-              <SectionHeading title="Our history" />
+              <SectionHeading title="Built around the entrepreneur" />
             </div>
             <div className="flex flex-col gap-6 lg:col-span-8">
               <p className="max-w-2xl font-sans text-[1.05rem] leading-relaxed text-charcoal/75">
-                Lodestone Global has worked in the private-company board market since {CONTACT.founded}.
-                That specialization is the foundation of everything else. Owners came to us to build
-                and strengthen boards, and those relationships surfaced the same questions again and
-                again: how to scale the business, how to allocate the capital it produced, and how to
-                steward the wealth that followed.
+                When we founded Lodestone Global in {CONTACT.founded}, our focus was building high-performing boards for private companies. Working closely with owners taught us that many of their most consequential decisions extended well beyond the boardroom. They needed help executing strategy, finding exceptional people, allocating capital and preparing their families for the future.
               </p>
               <p className="max-w-2xl font-sans text-[1.05rem] leading-relaxed text-charcoal/75">
-                Rather than hand each of those questions to a separate advisor, we built the
-                capability to answer them as one team. Governance advisory, an operating-partner
-                network, an investment platform, and a multi-family office now sit alongside each
-                other, coordinated so the context an owner shares once is not lost between mandates.
+                We built the broader Lodestone ecosystem around those needs. Governance through Lodestone Global, operating leadership through E3 Scale Network, investments through Lodestone Capital and family wealth advice through Lodestone Family Advisors. Each has a distinct mandate, but they share a purpose: helping entrepreneurs realize the potential of what they have built and what they want to build next.
               </p>
             </div>
           </div>
         </Section>
 
-        {/* ECOSYSTEM */}
-        <Section id="ecosystem" tone="parchment">
-          <div className="flex flex-col gap-12">
-            <SectionHeading
-              title="Govern, scale, compound, steward."
-              description="Four capabilities, each delivered by a dedicated part of the practice. No client is expected to use all four. Lodestone brings the capability that fits the situation and keeps one relationship intact as it changes."
-            />
-            <EcosystemList />
-          </div>
-        </Section>
+        <EcosystemFlywheel />
 
         {/* HOW WE WORK */}
         <Section tone="light">
           <div className="flex flex-col gap-12">
-            <SectionHeading title="How we work" />
+            <SectionHeading title="Our philosophy and values" />
             <div className="grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-8">
-              {howWeWork.map((s) => (
+              {[{step:"01",title:"Excellence without ego",body:"We seek exceptional expertise, intellectual honesty and humility. The quality of the outcome matters more than who gets credit."},{step:"02",title:"Enduring trust",body:"We build long-term relationships grounded in integrity, discretion and doing what we say we will do."},{step:"03",title:"Aligned interests",body:"We work alongside owners, investors and families with a clear understanding of what success means to them. We believe strong relationships require mutual contribution and accountability."}].map((s) => (
                 <div key={s.step} className="flex flex-col gap-4 border-t border-charcoal/20 pt-6">
                   <span className="index-number">{s.step}</span>
                   <h3 className="font-serif text-xl font-normal text-navy">{s.title}</h3>
@@ -112,22 +92,14 @@ export default function AboutPage() {
         <Section id="team" tone="parchment">
           <div className="flex flex-col gap-12">
             <SectionHeading
-              title="Our team"
-              description="Meet the people across the Lodestone ecosystem, bringing together governance, operating, investment and family office experience."
+              title="Our people"
+              description="One connected team, bringing together governance, operating, investment and family office experience. Select a person to explore their profile."
             />
             <Leadership />
           </div>
         </Section>
-
-        {/* CTA */}
-        <section className="relative overflow-hidden py-24 md:py-28">
-          <BackgroundPhoto src={photos.closing.src} alt={photos.closing.alt} overlayClassName="bg-gradient-to-b from-navy/80 via-navy/90 to-navy" objectPosition="top" />
-          <Container className="relative z-10">
-            <CTASection />
-          </Container>
-        </section>
       </main>
-      <Footer />
+      <Footer ecosystem />
     </>
   );
 }
