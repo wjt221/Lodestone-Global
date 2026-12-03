@@ -7,21 +7,14 @@ export const runtime = "nodejs";
 export async function POST(req: Request) {
   const key = process.env.STRIPE_SECRET_KEY;
   const live = process.env.VERCEL_ENV === "production" && process.env.REPORTS_LIVE_CHECKOUT === "true";
+  if (!key || (!live && !key.startsWith("sk_test_")) || (live && !key.startsWith("sk_live_"))) {
+    return NextResponse.json({error:"Secure checkout is not configured for this environment."},{status:503});
+  }
   let slug: string;
   try { const body=await req.json(); slug=typeof body.slug==="string"?body.slug:""; }
   catch {return NextResponse.json({error:"Invalid request."},{status:400});}
   const edition=getEditionBySlug(slug);
   if(!edition) return NextResponse.json({error:"Unknown report."},{status:404});
-  // Public staging must sell real products, not open a test payment form.
-  // While native fulfillment is gated, send buyers to the verified existing
-  // Wix product page. Never use this bridge after the primary domain moves.
-  if (!live && process.env.VERCEL_ENV === "production" &&
-      process.env.REPORTS_PUBLIC_ORIGIN === "https://preview.lodestoneglobal.com") {
-    return NextResponse.json({url:edition.purchaseUrl,provider:"existing-store"});
-  }
-  if (!key || (!live && !key.startsWith("sk_test_")) || (live && !key.startsWith("sk_live_"))) {
-    return NextResponse.json({error:"Secure checkout is not configured for this environment."},{status:503});
-  }
   const base=live?process.env.REPORTS_PUBLIC_ORIGIN:process.env.VERCEL_URL?"https://"+process.env.VERCEL_URL:process.env.REPORTS_TEST_ORIGIN;
   if(!base || !/^https:\/\/[^/]+$/.test(base)) return NextResponse.json({error:"Checkout return address is not configured."},{status:503});
   try {
