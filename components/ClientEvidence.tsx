@@ -192,8 +192,6 @@ const clientQuotes = [
 
 // Only publish testimonials with confirmed reviewer names. Keep unidentified excerpts for future verification.
 const quotes = [...googleReviews.filter(quote => quote.name.trim()), ...clientQuotes];
-// Verified public listing on Dec 3, 2026: 5.0 out of 5, seven ratings.
-const reviewRating = { score: "5.0", count: 7 };
 
 export function ClientTestimonials(){
  const [active,setActive]=useState(0);
@@ -227,7 +225,6 @@ export function ClientTestimonials(){
  return <section id="testimonials" ref={sectionRef} aria-label="Client testimonials" aria-roledescription="carousel" onMouseEnter={()=>setHover(true)} onMouseLeave={()=>setHover(false)} onFocusCapture={()=>setFocus(true)} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget))setFocus(false);}} className="relative isolate overflow-hidden bg-gradient-to-br from-[#07192b] via-[#10243a] to-[#25475f] text-white">
  <style>{`@keyframes lg-quote-in{from{opacity:0}to{opacity:1}} @media(prefers-reduced-motion:no-preference){.lg-quote-in{animation:lg-quote-in .25s ease-out both}}`}</style>
  <div className="mx-auto max-w-5xl px-8 py-10 text-center md:px-14 md:py-12">
- <div className="mb-5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1" aria-label={`${reviewRating.score} out of 5 stars, ${reviewRating.count} reviews`}><span aria-hidden="true" className="text-[1.35rem] leading-none tracking-[.16em] text-[#e6c17b]">★★★★★</span><span aria-hidden="true" className="text-sm font-medium tabular-nums text-[#d5e3ee]">{reviewRating.score} / 5 · {reviewRating.count} reviews</span></div>
  <div className="grid items-center">
  {quotes.map((item,i)=><figure key={i} aria-hidden={i!==active} className={`col-start-1 row-start-1 flex flex-col justify-center ${i===active?"lg-quote-in":"invisible pointer-events-none"}`}>
  <blockquote className="mx-auto max-w-4xl text-[clamp(1.2rem,2.1vw,1.85rem)] font-normal leading-[1.45] tracking-[-.02em]">“{item.quote}”</blockquote>
