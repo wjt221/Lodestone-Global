@@ -148,7 +148,6 @@ export function ClientLogoBar(){
 // Original roles are retained as shown. Google review excerpts are separately identified;
 // reviewer identities were not available in the retrieved public listing.
 // Public Google Business Profile review excerpts, retrieved Nov 30, 2026. Author names unavailable; never infer identity.
-const googleReviewsUrl = "https://www.google.com/maps/search/?api=1&query=Lodestone%20Global&query_place_id=ChIJo9roPpKZw4kRfo36vpyxb9s";
 const googleReviews = [
   // Katie Jeremiah: verbatim opening sentence from owner's supplied Google review screenshot.
   {"quote":"Lodestone Global has been instrumental in helping us build an advisory board that is driving results we didn't think were possible.","name":"Katie Jeremiah","role":"","source":"Google review"},
@@ -191,8 +190,10 @@ const clientQuotes = [
  {quote:"You helped us clarify some key issues in our family business in a way that allowed all of us to show up at Thanksgiving.",name:"Jim Adler",role:"CEO, Myron",source:"Client testimonial"},
 ];
 
-// Put short Google excerpts first and interleave existing testimonials thereafter.
-const quotes = [...googleReviews.slice(0,2), ...clientQuotes.flatMap((quote,i)=>i<googleReviews.length-2?[quote,googleReviews[i+2]]:[quote])];
+// Only publish testimonials with confirmed reviewer names. Keep unidentified excerpts for future verification.
+const quotes = [...googleReviews.filter(quote => quote.name.trim()), ...clientQuotes];
+// Verified public listing on Dec 3, 2026: 5.0 out of 5, seven ratings.
+const reviewRating = { score: "5.0", count: 7 };
 
 export function ClientTestimonials(){
  const [active,setActive]=useState(0);
@@ -219,21 +220,22 @@ export function ClientTestimonials(){
  },[]);
  useEffect(()=>{
    if(paused||hover||focus||reduced||!visible)return;
-   const duration=Math.max(2800,Math.min(5500,1500+q.quote.split(/\s+/).length*100));
+   const duration=Math.max(4200,Math.min(8000,2200+q.quote.split(/\s+/).length*140));
    const timer=window.setTimeout(()=>setActive(i=>(i+1)%quotes.length),duration);
    return ()=>window.clearTimeout(timer);
  },[active,paused,hover,focus,reduced,visible,q.quote]);
  return <section id="testimonials" ref={sectionRef} aria-label="Client testimonials" aria-roledescription="carousel" onMouseEnter={()=>setHover(true)} onMouseLeave={()=>setHover(false)} onFocusCapture={()=>setFocus(true)} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget))setFocus(false);}} className="relative isolate overflow-hidden bg-gradient-to-br from-[#07192b] via-[#10243a] to-[#25475f] text-white">
  <style>{`@keyframes lg-quote-in{from{opacity:0}to{opacity:1}} @media(prefers-reduced-motion:no-preference){.lg-quote-in{animation:lg-quote-in .25s ease-out both}}`}</style>
  <div className="mx-auto max-w-5xl px-8 py-10 text-center md:px-14 md:py-12">
+ <div className="mb-5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1" aria-label={`${reviewRating.score} out of 5 stars, ${reviewRating.count} reviews`}><span aria-hidden="true" className="text-[1.35rem] leading-none tracking-[.16em] text-[#e6c17b]">★★★★★</span><span aria-hidden="true" className="text-sm font-medium tabular-nums text-[#d5e3ee]">{reviewRating.score} / 5 · {reviewRating.count} reviews</span></div>
  <div className="grid items-center">
  {quotes.map((item,i)=><figure key={i} aria-hidden={i!==active} className={`col-start-1 row-start-1 flex flex-col justify-center ${i===active?"lg-quote-in":"invisible pointer-events-none"}`}>
  <blockquote className="mx-auto max-w-4xl text-[clamp(1.2rem,2.1vw,1.85rem)] font-normal leading-[1.45] tracking-[-.02em]">“{item.quote}”</blockquote>
- <figcaption className="mt-5">{item.source==="Google review"?<>{item.name&&<p className="text-base font-medium">{item.name}</p>}<p className="text-base font-medium text-[#d5e3ee]">Google review <span className="font-normal text-[#a8bdcf]">· excerpt</span></p></>:<><p className="text-base font-medium">{item.name}</p><p className="mt-1 text-base leading-relaxed text-[#c1cfdd]">{item.role}</p></>}</figcaption>
+ <figcaption className="mt-5"><p className="text-base font-medium">{item.name}</p></figcaption>
  </figure>)}
  </div>
  <div className="mt-3 flex justify-center">
- <div className="flex flex-wrap items-center justify-center gap-2"><button type="button" onClick={()=>setActive(i=>(i+quotes.length-1)%quotes.length)} aria-label="Previous testimonial" className="grid h-8 w-8 place-items-center text-lg text-[#a8bdcf] hover:text-white focus-visible:outline focus-visible:outline-white">‹</button>{!reduced&&<button type="button" onClick={()=>setPaused(p=>!p)} aria-label={paused?"Resume testimonials":"Pause testimonials"} className="grid h-8 w-8 place-items-center text-sm text-[#a8bdcf] hover:text-white focus-visible:outline focus-visible:outline-white">{paused?"▶":"Ⅱ"}</button>}<button type="button" onClick={()=>setActive(i=>(i+1)%quotes.length)} aria-label="Next testimonial" className="grid h-8 w-8 place-items-center text-lg text-[#a8bdcf] hover:text-white focus-visible:outline focus-visible:outline-white">›</button><a href={googleReviewsUrl} target="_blank" rel="noopener noreferrer" className="ml-2 text-xs text-[#c1cfdd] underline underline-offset-4 hover:text-white">Read Google reviews ↗</a></div>
+ <div className="flex flex-wrap items-center justify-center gap-2"><button type="button" onClick={()=>setActive(i=>(i+quotes.length-1)%quotes.length)} aria-label="Previous testimonial" className="grid h-8 w-8 place-items-center text-lg text-[#a8bdcf] hover:text-white focus-visible:outline focus-visible:outline-white">‹</button>{!reduced&&<button type="button" onClick={()=>setPaused(p=>!p)} aria-label={paused?"Resume testimonials":"Pause testimonials"} className="grid h-8 w-8 place-items-center text-sm text-[#a8bdcf] hover:text-white focus-visible:outline focus-visible:outline-white">{paused?"▶":"Ⅱ"}</button>}<button type="button" onClick={()=>setActive(i=>(i+1)%quotes.length)} aria-label="Next testimonial" className="grid h-8 w-8 place-items-center text-lg text-[#a8bdcf] hover:text-white focus-visible:outline focus-visible:outline-white">›</button></div>
  </div>
  </div></section>;
 }
