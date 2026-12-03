@@ -23,12 +23,18 @@ export async function POST(req: Request) {
       await head(edition.fileKey);
     }
     const stripe=new Stripe(key);
+    // Explicitly configured exclusive manual tax rate; never silently fall back to zero.
+    const rateId=process.env.REPORTS_STRIPE_TAX_RATE_ID;
+    if(!rateId) throw new Error("Report tax rate is missing");
+    const rate=await stripe.taxRates.retrieve(rateId);
+    if(!rate.active || rate.inclusive || rate.percentage!==8.875 || rate.livemode!==live) throw new Error("Report tax rate is invalid");
+    const taxCents=Math.round(edition.amountCents*8875/100000);
     const session=await stripe.checkout.sessions.create({
-      mode:"payment",payment_method_types:["card"],customer_creation:"always",
-      line_items:[{quantity:1,price_data:{currency:"usd",unit_amount:edition.amountCents,product_data:{name:edition.year+" Private Company Board Compensation Survey"}}}],
+      mode:"payment",customer_creation:"always",billing_address_collection:"required",
+      line_items:[{quantity:1,tax_rates:[rateId],price_data:{currency:"usd",unit_amount:edition.amountCents,product_data:{name:edition.year+" Private Company Board Compensation Survey"}}}],
       success_url:base+"/research?purchase=success&session_id={CHECKOUT_SESSION_ID}",
       cancel_url:base+"/research?purchase=cancelled",
-      metadata:{slug:edition.slug,store:"lodestone-research",amountCents:String(edition.amountCents)},
+      metadata:{slug:edition.slug,store:"lodestone-research",amountCents:String(edition.amountCents),taxCents:String(taxCents)},
     });
     if(!session.url) throw new Error("No checkout URL");
     return NextResponse.json({url:session.url});
