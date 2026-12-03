@@ -85,7 +85,7 @@ const clients: [string, string | null][] = [
   ],
   [
     "Whirlwind Technologies",
-    null
+    "/images/client-logos/whirlwind-technologies.webp"
   ],
   [
     "MicroTechnologies",
@@ -97,19 +97,23 @@ const clients: [string, string | null][] = [
   ],
   [
     "Advanced Asset Management",
-    null
+    "/images/client-logos/advanced-asset-management.webp"
   ],
   [
     "Coastal MD",
-    null
+    "/images/client-logos/coastal-md.webp"
   ],
   [
     "Eva Pharma",
-    "https://www.egycareers.com/wp-content/uploads/2022/01/eva-pharma.jpg"
+    "/images/client-logos/eva-pharma.webp"
+  ],
+  [
+    "Eva Cosmetics",
+    "/images/client-logos/eva-cosmetics.webp"
   ],
   [
     "Hencorp",
-    null
+    "/images/client-logos/hencorp.webp"
   ],
   [
     "Horatio",
@@ -117,7 +121,7 @@ const clients: [string, string | null][] = [
   ],
   [
     "USA Talent Solutions",
-    null
+    "/images/client-logos/usa-talent-solutions.webp"
   ]
 ];
 
