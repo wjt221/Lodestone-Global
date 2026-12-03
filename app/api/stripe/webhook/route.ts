@@ -6,12 +6,19 @@ import { sendReportDownload } from "@/lib/email";
 export const runtime = "nodejs";
 
 export async function POST(req: Request) {
-  const key=process.env.STRIPE_SECRET_KEY, secret=process.env.STRIPE_WEBHOOK_SECRET;
-  if(!key || !secret) return NextResponse.json({error:"Webhook not configured."},{status:503});
+  const key=process.env.STRIPE_SECRET_KEY;
+  // Separate Stripe endpoints have separate signing secrets. Preserve the
+  // original endpoint and accept the dedicated staging secret as well.
+  const secrets=[process.env.REPORTS_PREVIEW_WEBHOOK_SECRET,process.env.STRIPE_WEBHOOK_SECRET].filter((s):s is string=>!!s);
+  if(!key || !secrets.length) return NextResponse.json({error:"Webhook not configured."},{status:503});
   const stripe=new Stripe(key);
-  let event: Stripe.Event;
-  try {event=stripe.webhooks.constructEvent(await req.text(),req.headers.get("stripe-signature")||"",secret);}
-  catch{return NextResponse.json({error:"Invalid signature."},{status:400});}
+  const body=await req.text(), signature=req.headers.get("stripe-signature")||"";
+  let event: Stripe.Event | undefined;
+  for(const secret of secrets){
+    try {event=stripe.webhooks.constructEvent(body,signature,secret);break;}
+    catch { /* Try only the other configured signing secret. */ }
+  }
+  if(!event) return NextResponse.json({error:"Invalid signature."},{status:400});
   if(event.type!=="checkout.session.completed" && event.type!=="checkout.session.async_payment_succeeded") return NextResponse.json({received:true});
   const session=event.data.object as Stripe.Checkout.Session;
   if(session.metadata?.store!=="lodestone-research" || session.payment_status!=="paid") return NextResponse.json({received:true});
