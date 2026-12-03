@@ -5,8 +5,6 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Section } from "@/components/Section";
 import { Container } from "@/components/Container";
-import { SectionHeading } from "@/components/SectionHeading";
-import { CTASection } from "@/components/CTASection";
 import { JsonLd } from "@/components/JsonLd";
 import { BuyReportButton } from "@/components/BuyReportButton";
 import { FreeSampleForm } from "@/components/FreeSampleForm";
@@ -29,137 +27,55 @@ export const metadata: Metadata = {
 export default function ResearchPage() {
   return (
     <>
-      <JsonLd
-        data={[
-          breadcrumbJsonLd([
-            { name: "Home", path: "/" },
-            { name: "Insights", path: "/insights" },
-            { name: "Board Compensation Research", path: "/research" },
-          ]),
-          surveyDatasetJsonLd(),
-        ]}
-      />
+      <JsonLd data={[breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Insights", path: "/insights" }, { name: "Board Compensation Research", path: "/research" }]), surveyDatasetJsonLd()]} />
       <Header />
       <main id="main">
-        {/* MASTHEAD */}
-        <section className="bg-[#e8eff5] pt-[4.25rem] text-[#10243a]"><Container className="grid items-center gap-10 py-16 md:py-24 lg:grid-cols-[1fr_.85fr] lg:gap-20"><div><h1 className="text-[clamp(3rem,6vw,6rem)] font-normal leading-[.98] tracking-[-.06em]">Private Company Board Compensation Survey</h1><p className="mt-7 max-w-xl text-lg leading-relaxed text-[#526478]">Know what comparable private companies pay their directors. Benchmark retainers, meeting fees, equity and committee compensation by company size, industry and ownership.</p><div className="mt-8 flex flex-wrap items-center gap-5"><BuyReportButton slug={latestEdition.slug} label="Purchase the 2026 report" className="btn-primary bg-[#10243a] text-white"/><span className="text-xl font-medium">{latestEdition.price}</span></div><Link href="#editions" className="mt-5 inline-flex border-b border-current pb-1 text-base font-medium">Browse previous editions ↓</Link></div><div className="relative overflow-hidden bg-[#07192b] p-8 md:p-12"><p aria-hidden="true" className="absolute right-2 top-0 text-[clamp(5rem,15vw,12rem)] leading-none tracking-[-.08em] text-white/10">{latestEdition.year}</p><Image src={latestEdition.coverImage.url} alt={latestEdition.year+" board compensation survey cover"} width={latestEdition.coverImage.width} height={latestEdition.coverImage.height} priority className="relative mt-14 w-full shadow-2xl"/></div></Container></section>
-
-        {/* WHAT IT COVERS */}
-        <Section tone="light">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
-            <div className="lg:col-span-5">
-              <SectionHeading
-                title="What the survey covers"
-              />
+        <section className="bg-[#e8eff5] pt-[4.25rem] text-[#10243a]">
+          <Container className="py-12 md:py-20">
+            <div className="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-[#b7c7d5] pb-4 text-sm">
+              <span>Research / Board compensation</span>
+              <Link href="#editions" className="underline underline-offset-4">Browse past editions ↓</Link>
             </div>
-            <div className="lg:col-span-7">
-              <ul className="grid grid-cols-1 sm:grid-cols-2">
-                {surveyHighlights.map((h) => (
-                  <li
-                    key={h}
-                    className="border-t border-charcoal/10 py-5 font-sans text-[0.95rem] leading-relaxed text-charcoal/75"
-                  >
-                    {h}
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-8 max-w-xl font-sans text-[0.9rem] leading-relaxed text-charcoal/80">
-                The full data set is proprietary and available for purchase. Summary findings are
-                published from time to time in Insights.
-              </p>
-            </div>
-          </div>
-        </Section>
-
-        {/* EDITIONS */}
-        <Section tone="parchment" id="editions">
-          <div className="flex flex-col gap-10">
-            <SectionHeading
-              title="Survey editions"
-              description="The current edition reflects the most recent survey. Prior editions remain available."
-            />
-
-            {/* Featured latest */}
-            <div className="grid grid-cols-1 gap-8 border-y border-charcoal/20 py-8 sm:grid-cols-12 sm:items-center">
-              <div className="sm:col-span-4">
-                <Image
-                  src={latestEdition.coverImage.url}
-                  alt={`${latestEdition.year} Private Company Board Compensation Survey cover`}
-                  width={latestEdition.coverImage.width}
-                  height={latestEdition.coverImage.height}
-                  className="w-full border border-charcoal/10"
-                />
+            <div className="grid items-center gap-10 lg:grid-cols-[1fr_1fr] lg:gap-16">
+              <div className="relative overflow-hidden bg-[#07192b] px-8 py-12 md:px-14 md:py-20">
+                <span aria-hidden="true" className="absolute right-4 top-0 text-[clamp(5rem,14vw,11rem)] leading-none tracking-[-.08em] text-white/10">{latestEdition.year}</span>
+                <Image src={latestEdition.coverImage.url} alt="2026 Private Company Board Compensation Survey cover" width={latestEdition.coverImage.width} height={latestEdition.coverImage.height} priority className="relative mx-auto w-full shadow-2xl" />
+                <div className="relative mt-7 flex justify-between border-t border-white/30 pt-4 text-sm text-white"> <span>Lodestone Global</span><span>{latestEdition.editionOrdinal} annual edition</span></div>
               </div>
-              <div className="flex flex-col gap-5 sm:col-span-8">
-                <div className="flex flex-col gap-1">
-                  <span className="font-sans text-[0.72rem] uppercase tracking-widest2 text-brass-ink">
-                    Current edition · {latestEdition.editionOrdinal} annual
-                  </span>
-                  <h3 className="font-serif text-2xl font-normal text-navy">
-                    {latestEdition.year} Private Company Board Compensation Survey
-                  </h3>
+              <div>
+                <span className="inline-block border border-[#526478] px-3 py-1 text-xs font-medium">Latest edition · {latestEdition.year}</span>
+                <h1 className="mt-5 text-[clamp(2.5rem,4.6vw,4.8rem)] font-normal leading-[1.02] tracking-[-.055em]">Private Company Board Compensation Survey</h1>
+                <p className="mt-5 max-w-xl text-lg leading-relaxed text-[#526478]">Know what comparable private companies pay their directors. Benchmark compensation by industry, revenue, company size and ownership.</p>
+                <div className="mt-7 border-t border-[#b7c7d5] pt-5">
+                  <div className="flex flex-wrap items-baseline gap-3"><span className="text-4xl font-medium tracking-tight">{latestEdition.price}</span><span className="text-sm text-[#526478]">USD · Single-user license</span></div>
+                  <div className="mt-5 flex flex-wrap items-start gap-4"><BuyReportButton slug={latestEdition.slug} label="Purchase the 2026 report" className="inline-flex min-h-[48px] items-center gap-4 bg-[#10243a] px-6 py-3 text-base font-medium text-white hover:bg-[#42617a]"/><FreeSampleForm slug={latestEdition.slug} year={latestEdition.year} /></div>
+                  <p className="mt-4 text-sm leading-relaxed text-[#526478]">{licenseNote}</p>
                 </div>
-                <p className="max-w-xl font-sans text-[0.95rem] leading-relaxed text-charcoal/70">
-                  {latestEdition.description}
-                </p>
-                <div className="flex flex-wrap items-center gap-6">
-                  <span className="text-2xl font-medium text-[#10243a]">{latestEdition.price}</span>
-                  <BuyReportButton
-                    slug={latestEdition.slug}
-                  />
-                  <FreeSampleForm slug={latestEdition.slug} year={latestEdition.year} />
-                </div>
-                <p className="font-sans text-[0.8rem] leading-relaxed text-charcoal/80">{licenseNote}</p>
               </div>
             </div>
-
-            {/* Archive */}
-            <div>
-              <p className="mb-4 font-sans text-[0.72rem] uppercase tracking-[0.08em] text-charcoal/80">
-                Prior editions
-              </p>
-              <ul className="flex flex-col">
-                {reportEditions.slice(1).map((e) => (
-                  <li
-                    key={e.year}
-                    className="flex flex-wrap items-center justify-between gap-4 border-t border-charcoal/15 py-5 last:border-b"
-                  >
-                    <Link href={`/research/${e.slug}`} className="flex items-center gap-4 hover:opacity-80">
-                      <Image
-                        src={e.coverImage.url}
-                        alt={`${e.year} Private Company Board Compensation Survey cover`}
-                        width={e.coverImage.width}
-                        height={e.coverImage.height}
-                        className="h-20 w-20 bg-white object-contain"
-                      />
-                      <span className="text-xl font-medium text-navy">{e.year}</span>
-                    </Link>
-                    <div className="flex items-center gap-6">
-                      <span className="text-base font-medium">{e.price}</span>
-                      <Link
-                        href={`/research/${e.slug}`}
-                        className="inline-flex min-h-[44px] items-center text-base font-medium text-navy hover:text-brass-ink"
-                      >
-                        View report →
-                      </Link>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </Section>
-
-        {/* CTA */}
-        <section className="bg-navy py-20 md:py-24">
-          <Container>
-            <CTASection
-              title="Questions about the data?"
-              description="For help applying the research to your board, or for enterprise access, start a conversation."
-              align="left"
-            />
           </Container>
         </section>
+        <Section tone="light">
+          <div className="grid gap-8 lg:grid-cols-[.8fr_1.2fr] lg:gap-16">
+            <div><h2 className="text-3xl font-normal tracking-tight md:text-4xl">Inside the survey</h2><p className="mt-4 max-w-md leading-relaxed text-[#526478]">Proprietary research for directors, executives and compensation committees.</p></div>
+            <ul className="grid gap-x-8 sm:grid-cols-2">{surveyHighlights.map((h,i)=><li key={h} className="flex gap-3 border-t border-[#d5dde5] py-5 leading-relaxed"><span aria-hidden="true" className="text-sm text-[#526478]">0{i+1}</span><span>{h}</span></li>)}</ul>
+          </div>
+        </Section>
+        <section id="editions" className="bg-[#f4f7fa] py-12 md:py-20">
+          <Container>
+            <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-[#c5d1dc] pb-6"><div><h2 className="text-3xl font-normal tracking-tight md:text-5xl">Previous editions</h2><p className="mt-3 text-[#526478]">Explore historical compensation data and trends.</p></div><span className="text-sm text-[#526478]">{reportEditions.length-1} editions</span></div>
+            <ul className="grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+              {reportEditions.slice(1).map(e=><li key={e.slug} className="group flex flex-col">
+                <Link href={`/research/${e.slug}`} className="flex aspect-[16/10] items-center justify-center overflow-hidden bg-[#e0e8ef] p-5 md:p-7">
+                  <Image src={e.coverImage.url} alt={`${e.year} survey cover`} width={e.coverImage.width} height={e.coverImage.height} className="max-h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.035]" />
+                </Link>
+                <div className="flex items-baseline justify-between gap-3 border-b border-[#c5d1dc] pb-4 pt-4"><div><Link href={`/research/${e.slug}`} className="text-2xl font-medium hover:underline">{e.year}</Link><p className="mt-1 text-sm text-[#526478]">{e.editionOrdinal} annual survey</p></div><span className="text-lg font-medium">{e.price}</span></div>
+                <Link href={`/research/${e.slug}`} className="mt-3 inline-flex min-h-[44px] items-center justify-between font-medium hover:underline">View report <span aria-hidden="true">↗</span></Link>
+              </li>)}
+            </ul>
+          </Container>
+        </section>
+        <section className="border-t border-[#d5dde5] bg-white py-10 md:py-14"><Container className="flex flex-wrap items-center justify-between gap-6"><div><h2 className="text-2xl font-medium tracking-tight md:text-3xl">Need a custom compensation benchmark?</h2><p className="mt-2 max-w-xl text-[#526478]">Talk to us about company-specific research or enterprise licensing.</p></div><Link href="/contact" className="btn-primary">Contact us <span aria-hidden="true">↗</span></Link></Container></section>
       </main>
       <Footer />
     </>
