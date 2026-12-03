@@ -38,10 +38,9 @@ function CartIcon() {
   return <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" width="20" height="20" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M3 4h2l2.3 11h11l2-8H6"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg>;
 }
 
-export function ReportCartTrigger({showWhenEmpty=false}:{showWhenEmpty?:boolean}) {
+export function ReportCartTrigger() {
   const {slugs,open} = useReportCart();
-  if (!showWhenEmpty && !slugs.length) return null;
-  return <button type="button" onClick={open} aria-label={`Report cart, ${slugs.length} ${slugs.length === 1 ? "item" : "items"}`} className="inline-flex min-h-11 shrink-0 items-center gap-2 whitespace-nowrap text-sm font-medium hover:underline"><CartIcon/><span>Cart</span><span aria-hidden="true" className="flex h-5 min-w-5 items-center justify-center rounded-full bg-white px-1 text-[11px] text-[#10243a]">{slugs.length}</span></button>;
+  return <button type="button" onClick={open} aria-label={`Report cart, ${slugs.length} ${slugs.length === 1 ? "item" : "items"}`} className="inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap text-sm font-medium hover:underline sm:gap-2"><CartIcon/><span className="hidden sm:inline">Cart</span><span aria-hidden="true" className="flex h-5 min-w-5 items-center justify-center rounded-full bg-white px-1 text-[11px] text-[#10243a]">{slugs.length}</span></button>;
 }
 
 export function ReportCartNotice() {
