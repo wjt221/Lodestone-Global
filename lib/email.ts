@@ -31,6 +31,17 @@ export async function sendReportDownload(to: string, editionYear: string, url: s
   if (result.error) throw new Error("Report email was not accepted.");
 }
 
+export async function sendReportDownloads(to: string, reports: {year:string;url:string}[], idempotencyKey: string) {
+  if (reports.length === 1) return sendReportDownload(to,reports[0].year,reports[0].url,idempotencyKey);
+  const result = await client().emails.send({
+    from: FROM(),
+    to,
+    subject: "Your Private Company Board Compensation Survey reports",
+    html: `<p>Thank you for your purchase.</p><p>Your purchased reports are ready to download. Each private link expires in seven days.</p><ul>${reports.map(report=>`<li><a href="${report.url}">${report.year} Private Company Board Compensation Survey</a></li>`).join("")}</ul><p>If you have any questions, reply to this email.</p><p>${SITE_NAME}</p>`,
+  },{idempotencyKey});
+  if (result.error) throw new Error("Report email was not accepted.");
+}
+
 export async function sendFreeReport(to: string, name: string, url: string) {
   await client().emails.send({
     from: FROM(),

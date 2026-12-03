@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { ReportCartProvider } from "@/components/ReportCart";
 import { SITE_URL, SITE_NAME, BOARD_TAGLINE } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -41,7 +42,7 @@ export default function RootLayout({
         <a href="#main" className="skip-link btn-primary bg-ivory">
           Skip to content
         </a>
-        {children}
+        <ReportCartProvider>{children}</ReportCartProvider>
       </body>
     </html>
   );

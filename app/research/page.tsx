@@ -6,6 +6,7 @@ import { Footer } from "@/components/Footer";
 import { Section } from "@/components/Section";
 import { Container } from "@/components/Container";
 import { JsonLd } from "@/components/JsonLd";
+import { ReportCartNotice } from "@/components/ReportCart";
 import { BuyReportButton } from "@/components/BuyReportButton";
 import { FreeSampleForm } from "@/components/FreeSampleForm";
 import { breadcrumbJsonLd, surveyDatasetJsonLd } from "@/lib/seo";
@@ -36,6 +37,7 @@ export default function ResearchPage() {
               <span>Research / Board compensation</span>
               <Link href="#editions" className="underline underline-offset-4">Browse past editions ↓</Link>
             </div>
+            <ReportCartNotice />
             <div className="grid items-center gap-10 lg:grid-cols-[1fr_1fr] lg:gap-16">
               <div className="relative overflow-hidden bg-[#07192b] px-8 py-12 md:px-14 md:py-20">
                 <span aria-hidden="true" className="absolute right-4 top-0 text-[clamp(5rem,14vw,11rem)] leading-none tracking-[-.08em] text-white/10">{latestEdition.year}</span>
@@ -48,7 +50,7 @@ export default function ResearchPage() {
                 <p className="mt-5 max-w-xl text-lg leading-relaxed text-[#526478]">Know what comparable private companies pay their directors. Benchmark compensation by industry, revenue, company size and ownership.</p>
                 <div className="mt-7 border-t border-[#b7c7d5] pt-5">
                   <div className="flex flex-wrap items-baseline gap-3"><span className="text-4xl font-medium tracking-tight">{latestEdition.price}</span><span className="text-sm text-[#526478]">USD · Single-user license</span></div>
-                  <div className="mt-5 flex flex-wrap items-start gap-4"><BuyReportButton slug={latestEdition.slug} label="Purchase the 2026 report" className="inline-flex min-h-[48px] items-center gap-4 bg-[#10243a] px-6 py-3 text-base font-medium text-white hover:bg-[#42617a]"/><FreeSampleForm slug={latestEdition.slug} year={latestEdition.year} /></div>
+                  <div className="mt-5 flex flex-wrap items-start gap-4"><BuyReportButton slug={latestEdition.slug} label="Add 2026 report to cart" className="inline-flex min-h-[48px] items-center gap-4 bg-[#10243a] px-6 py-3 text-base font-medium text-white hover:bg-[#42617a]"/><FreeSampleForm slug={latestEdition.slug} year={latestEdition.year} /></div>
                   <p className="mt-4 text-sm leading-relaxed text-[#526478]">{licenseNote}</p>
                 </div>
               </div>
@@ -64,13 +66,12 @@ export default function ResearchPage() {
         <section id="editions" className="bg-[#f4f7fa] py-12 md:py-20">
           <Container>
             <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-[#c5d1dc] pb-6"><div><h2 className="text-3xl font-normal tracking-tight md:text-5xl">Previous editions</h2><p className="mt-3 text-[#526478]">Explore historical compensation data and trends.</p></div><span className="text-sm text-[#526478]">{reportEditions.length-1} editions</span></div>
-            <ul className="grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-              {reportEditions.slice(1).map(e=><li key={e.slug} className="group flex flex-col">
-                <Link href={`/research/${e.slug}`} className="flex aspect-[16/10] items-center justify-center overflow-hidden bg-[#e0e8ef] p-5 md:p-7">
-                  <Image src={e.coverImage.url} alt={`${e.year} survey cover`} width={e.coverImage.width} height={e.coverImage.height} className="max-h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.035]" />
-                </Link>
-                <div className="flex items-baseline justify-between gap-3 border-b border-[#c5d1dc] pb-4 pt-4"><div><Link href={`/research/${e.slug}`} className="text-2xl font-medium hover:underline">{e.year}</Link><p className="mt-1 text-sm text-[#526478]">{e.editionOrdinal} annual survey</p></div><span className="text-lg font-medium">{e.price}</span></div>
-                <Link href={`/research/${e.slug}`} className="mt-3 inline-flex min-h-[44px] items-center justify-between font-medium hover:underline">View report <span aria-hidden="true">↗</span></Link>
+            <ul className="divide-y divide-[#c5d1dc] border-b border-[#c5d1dc]">
+              {reportEditions.slice(1).map(e=><li key={e.slug} id={e.slug} className="grid scroll-mt-28 grid-cols-[70px_1fr] items-center gap-x-4 gap-y-3 py-5 sm:grid-cols-[110px_1fr_auto_auto] sm:gap-x-6">
+                <div className="flex h-16 items-center justify-center overflow-hidden bg-[#e0e8ef] p-2 sm:h-20"><Image src={e.coverImage.url} alt={`${e.year} survey cover`} width={e.coverImage.width} height={e.coverImage.height} className="max-h-full w-full object-contain" /></div>
+                <div><h3 className="text-xl font-medium tracking-tight sm:text-2xl">{e.year} survey</h3><p className="mt-1 text-sm text-[#526478]">{e.editionOrdinal} annual edition · Digital PDF</p></div>
+                <span className="text-lg font-medium">{e.price}</span>
+                <BuyReportButton slug={e.slug} label={"Add "+e.year+" to cart"} className="inline-flex min-h-[44px] items-center justify-between gap-3 border border-[#10243a] px-4 py-2 text-sm font-medium text-[#10243a] transition-colors hover:bg-[#10243a] hover:text-white sm:min-w-[174px]"/>
               </li>)}
             </ul>
           </Container>

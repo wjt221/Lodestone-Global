@@ -1,7 +1,6 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
 import { articles } from "@/lib/articles";
-import { reportEditions } from "@/lib/reports";
 import { practices } from "@/lib/ecosystem-content";
 
 const routes = [
@@ -34,12 +33,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  const reportEntries = reportEditions.slice(1).map((e) => ({
-    url: `${SITE_URL}/research/${e.slug}`,
-    changeFrequency: "yearly" as const,
-    priority: 0.5,
-  }));
 
   const practiceEntries=Object.values(practices).flatMap(p=>p.sections.map(s=>({url:`${SITE_URL}${p.href}/${s.id}`,changeFrequency:"yearly" as const,priority:0.7})));
-  return [...staticEntries, ...practiceEntries, ...articleEntries, ...reportEntries];
+  return [...staticEntries, ...practiceEntries, ...articleEntries];
 }
