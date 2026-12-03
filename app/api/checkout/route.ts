@@ -7,6 +7,7 @@ export const runtime = "nodejs";
 export async function POST(req: Request) {
   const key = process.env.STRIPE_SECRET_KEY;
   const live = process.env.VERCEL_ENV === "production" && process.env.REPORTS_LIVE_CHECKOUT === "true";
+  if (process.env.VERCEL_ENV === "production" && !live) return NextResponse.json({error:"Live report checkout is being configured. Please try again shortly."},{status:503});
   if (!key || (!live && !key.startsWith("sk_test_")) || (live && !key.startsWith("sk_live_"))) {
     return NextResponse.json({error:"Secure checkout is not configured for this environment."},{status:503});
   }
@@ -19,15 +20,30 @@ export async function POST(req: Request) {
   if(!base || !/^https:\/\/[^/]+$/.test(base)) return NextResponse.json({error:"Checkout return address is not configured."},{status:503});
   try {
     if(live){
-      if(!process.env.STRIPE_WEBHOOK_SECRET || !process.env.RESEND_API_KEY || !process.env.BLOB_READ_WRITE_TOKEN || !process.env.DOWNLOAD_SIGNING_SECRET) throw new Error("Fulfillment configuration missing");
+      const webhookSecret=base==="https://preview.lodestoneglobal.com"?process.env.REPORTS_PREVIEW_WEBHOOK_SECRET:process.env.STRIPE_WEBHOOK_SECRET;
+      if(!webhookSecret || !process.env.RESEND_API_KEY || !process.env.BLOB_READ_WRITE_TOKEN || !process.env.DOWNLOAD_SIGNING_SECRET) throw new Error("Fulfillment configuration missing");
       await head(edition.fileKey);
     }
     const stripe=new Stripe(key);
-    // Explicitly configured exclusive manual tax rate; never silently fall back to zero.
-    const rateId=process.env.REPORTS_STRIPE_TAX_RATE_ID;
-    if(!rateId) throw new Error("Report tax rate is missing");
-    const rate=await stripe.taxRates.retrieve(rateId);
-    if(!rate.active || rate.inclusive || rate.percentage!==8.875 || rate.livemode!==live) throw new Error("Report tax rate is invalid");
+    // Reuse the approved exclusive tax rate, or create a dedicated rate
+    // idempotently only after checkout's configuration gates pass.
+    const isApprovedRate=(rate:Stripe.TaxRate)=>rate.active && !rate.inclusive && rate.percentage===8.875 && rate.livemode===live;
+    let rate:Stripe.TaxRate | undefined;
+    if(process.env.REPORTS_STRIPE_TAX_RATE_ID){
+      rate=await stripe.taxRates.retrieve(process.env.REPORTS_STRIPE_TAX_RATE_ID);
+    }else{
+      for await(const candidate of stripe.taxRates.list({active:true,limit:100})){
+        if(isApprovedRate(candidate) && candidate.display_name==="Sales tax" && candidate.metadata?.source==="lodestone-research"){
+          rate=candidate;
+          break;
+        }
+      }
+      if(!rate) rate=await stripe.taxRates.create({
+        display_name:"Sales tax",percentage:8.875,inclusive:false,metadata:{source:"lodestone-research"}
+      },{idempotencyKey:"lodestone-research-exclusive-sales-tax-8875-v1"});
+    }
+    if(!rate || !isApprovedRate(rate)) throw new Error("Report tax rate is invalid");
+    const rateId=rate.id;
     const taxCents=Math.round(edition.amountCents*8875/100000);
     const session=await stripe.checkout.sessions.create({
       mode:"payment",customer_creation:"always",billing_address_collection:"required",
