@@ -196,6 +196,6 @@ export function surveyDatasetJsonLd() {
       "Total director compensation",
     ],
     isAccessibleForFree: false,
-    url: `${SITE_URL}/insights`,
+    url: `${SITE_URL}/research`,
   };
 }

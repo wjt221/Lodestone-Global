@@ -39,6 +39,9 @@ export async function POST(req: Request) {
   if (!edition) {
     return NextResponse.json({ error: "Unknown report." }, { status: 404 });
   }
+  if (name.length > 120 || email.length > 254) {
+    return NextResponse.json({ error: "Please shorten your name or email." }, { status: 400 });
+  }
   if (!email || !EMAIL_RE.test(email)) {
     return NextResponse.json({ error: "Please enter a valid email address." }, { status: 400 });
   }

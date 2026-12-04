@@ -195,6 +195,21 @@ export const reportEditions: ReportEdition[] = [
 
 export const latestEdition = reportEditions[0];
 
+/**
+ * The next edition while it is being prepared, or null. It is shown on the
+ * research page as forthcoming, with a way to register interest, and is never
+ * purchasable and never carries findings.
+ *
+ * To release it: add an edition(...) entry at the top of reportEditions (price,
+ * cover, Stripe Price ID), upload its PDFs (REPORTS_SETUP.md), add its
+ * published figures with sources to lib/research-findings.ts, then set this
+ * back to null or to the following year.
+ */
+export const forthcomingEdition: { year: string; editionOrdinal: string } | null = {
+  year: "2027",
+  editionOrdinal: "16th",
+};
+
 export function getEditionBySlug(slug: string): ReportEdition | undefined {
   return reportEditions.find((e) => e.slug === slug);
 }
