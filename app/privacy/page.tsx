@@ -8,7 +8,6 @@ export const metadata: Metadata = {
   title: "Privacy",
   description: "How Lodestone Global handles information submitted through this website.",
   alternates: { canonical: "/privacy" },
-  robots: { index: true, follow: true },
 };
 
 const sections = [

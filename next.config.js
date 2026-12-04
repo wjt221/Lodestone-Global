@@ -5,18 +5,12 @@ const nextConfig = {
     remotePatterns: [
       {
         protocol: "https",
-        hostname: "images.unsplash.com",
-      },
-      {
-        protocol: "https",
         hostname: "static.wixstatic.com",
       },
     ],
   },
-  async headers() {
-    // This branch is a non-production design preview; do not index any route.
-    return [{ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }];
-  },
+  // Search indexing is controlled per host in middleware.ts (X-Robots-Tag) and
+  // by lib/site.ts (meta robots); see docs/DOMAINS_AND_SEO.md.
   async redirects() {
     return [
       // Exact original article paths and historical aliases, before catch-alls.

@@ -156,3 +156,55 @@ be re-verified against the live source before launch.
       the 10 files and move them into `/public/images/reports/` (update
       `coverImage.url` to local paths) before Wix is decommissioned (Epic F4),
       since the CDN dependency should not outlive the Wix account.
+
+## Added in the design, content and conversion upgrade (December 2026)
+
+Items below were left unstated or qualified on the site until confirmed.
+
+### Compliance review (required before production)
+- [ ] Review every investment and advisory statement on the E3, Capital and
+      LFA pages, the Ecosystem examples and the Capital/LFA disclosures.
+- [ ] **E3 economics.** The site describes the mechanism only (valuation
+      baseline, hurdle, participation, exercise and liquidity) and states
+      there is no standard percentage. Confirm against the approved
+      membership agreement. The 36-month enterprise value ambition is
+      presented as an objective, not a guarantee; confirm the wording.
+- [ ] **Capital eligibility wording.** The disclosure mentions accredited
+      investor or qualified purchaser standards generically; confirm per vehicle.
+- [ ] **LFA regulatory documents.** Supply Form ADV Part 2A/2B and Form CRS
+      URLs and the SEC/CRD number (`lfaRegulatory` in `lib/practice-content.ts`).
+      Until then the page links to the SEC IAPD site and offers documents on request.
+
+### Facts to confirm
+- [ ] **Capital strategy status.** Which of the five strategies are active
+      and which are in development (`strategyStatus` in
+      `lib/practice-content.ts`). No status is shown until set.
+- [ ] **Blulabs vehicle.** Which strategy made the investment (`transactions`).
+- [ ] **Qualified Director Database size.** Older copy says "thousands"; a
+      recent source suggests 356. No figure is shown until confirmed.
+- [ ] **Board formation timeline.** No durations are published for the five
+      stages; supply approved typical ranges if wanted.
+- [ ] **2026 EBITDA figure (90%).** Its source currently points to /research;
+      link the published 2026 announcement or report excerpt.
+- [ ] **2026 free executive summary PDF** must exist at
+      `reports/2026-private-company-board-compensation-survey-summary.pdf`
+      in Blob storage for the free summary flow to deliver.
+- [ ] **2027 edition.** Shown as forthcoming with no findings
+      (`forthcomingEdition` in `lib/reports.ts`). Confirm the ordinal and timing.
+
+### Inquiries and CRM
+- [ ] Set `RESEND_API_KEY`, `INQUIRY_FROM` and per-business inboxes
+      `INQUIRY_TO_GLOBAL|E3|CAPITAL|LFA` (see `.env.example`).
+- [ ] Name the approved CRM. Per-business signed webhooks
+      (`INQUIRY_WEBHOOK_<BUSINESS>`, `INQUIRY_WEBHOOK_SECRET`) are supported;
+      none is configured, and no inquiry data is sent to any third party
+      other than the email provider.
+
+### Photography and assets
+- [ ] Hero and section images for E3 (currently a diagram), Capital and LFA
+      are illustrative and labelled as such. Replace with approved Lodestone
+      photography where available.
+- [ ] Client logos render as typographic wordmarks unless a local logo file
+      with permission exists in `public/images/client-logos`.
+- [ ] Report cover images are still hotlinked from Wix; move them into
+      `/public` before Wix is decommissioned.

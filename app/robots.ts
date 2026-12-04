@@ -1,20 +1,20 @@
 import type { MetadataRoute } from "next";
-import { SITE_URL } from "@/lib/site";
+import { headers } from "next/headers";
+import { BUSINESSES, businessForHost } from "@/lib/businesses";
+import { INDEXING_ENABLED } from "@/lib/site";
 
 /**
- * Crawler policy.
+ * Crawler policy, per host.
  *
- * Reputable AI/answer-engine crawlers are explicitly allowed so the firm is
- * eligible to be cited in AI answers and search. Proprietary, for-sale research
- * is protected: no crawler (AI or otherwise) may fetch the report downloads or
- * any PDF. Keep sold research under /downloads (or behind auth) so this holds.
+ * Indexing is allowed only on approved production hostnames and only once
+ * indexing is enabled (lib/site.ts). Everywhere else, including previews and
+ * *.vercel.app, every crawler is disallowed.
+ *
+ * When indexing is on, reputable AI and answer-engine crawlers are allowed so
+ * the firm can be cited, but no crawler may fetch report downloads, API
+ * routes or PDFs.
  */
-
-// Protected paths: sold research and internal endpoints. Applies to all agents.
 const PROTECTED = ["/downloads/", "/api/", "/*.pdf$"];
-
-// Reputable AI / answer-engine user agents we choose to allow (for citation),
-// still subject to the PROTECTED disallow list above.
 const AI_AGENTS = [
   "GPTBot",
   "OAI-SearchBot",
@@ -28,15 +28,21 @@ const AI_AGENTS = [
   "Applebot-Extended",
 ];
 
-export default function robots(): MetadataRoute.Robots {
+export const dynamic = "force-dynamic";
+
+export default async function robots(): Promise<MetadataRoute.Robots> {
+  const host = (await headers()).get("host") ?? "";
+  const brand = businessForHost(host);
+  if (!INDEXING_ENABLED || !brand) {
+    return { rules: [{ userAgent: "*", disallow: "/" }] };
+  }
+  const origin = BUSINESSES[brand].canonicalOrigin;
   return {
     rules: [
-      // Reputable AI crawlers: allowed to read the site, but never the reports.
       { userAgent: AI_AGENTS, allow: "/", disallow: PROTECTED },
-      // Everyone else: same content, same protection for proprietary data.
       { userAgent: "*", allow: "/", disallow: PROTECTED },
     ],
-    sitemap: `${SITE_URL}/sitemap.xml`,
-    host: SITE_URL,
+    sitemap: `${origin}/sitemap.xml`,
+    host: origin,
   };
 }

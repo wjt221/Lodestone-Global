@@ -27,11 +27,9 @@ export const metadata: Metadata = {
     template: "%s | Lodestone",
   },
   description: `${BOARD_TAGLINE} Lodestone Global helps private and family-owned companies build and develop high-performing boards.`,
-  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     siteName: SITE_NAME,
-    url: SITE_URL,
     title: "Lodestone Global | Private Company Board Advisory",
     description:
       "Board formation, independent director recruitment, board effectiveness and private-company board compensation research.",
