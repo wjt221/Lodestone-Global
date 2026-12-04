@@ -101,7 +101,7 @@ export function WorkProducts() {
   const [active, setActive] = useState("matrix");
   const doc = documents.find((d) => d.id === active)!;
   return (
-    <div className="grid gap-8 lg:grid-cols-[minmax(240px,0.55fr)_minmax(0,1.45fr)] lg:gap-12">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(240px,0.55fr)_minmax(0,1.45fr)] lg:gap-12">
       <ul className="grid content-start gap-1" aria-label="Work products">
         {documents.map((d) => (
           <li key={d.id}>
@@ -126,7 +126,7 @@ export function WorkProducts() {
         </div>
         <p className="mt-3 max-w-2xl leading-relaxed text-slate">{doc.summary}</p>
         {doc.id === "matrix" ? (
-          <div className="mt-6 overflow-x-auto">
+          <div className="relative mt-6 overflow-x-auto">
             <table className="w-full min-w-[620px] border-collapse text-sm">
               <caption className="sr-only">Illustrative director skills matrix for a hypothetical family-owned manufacturer</caption>
               <thead>

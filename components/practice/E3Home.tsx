@@ -161,7 +161,7 @@ export function E3Home() {
       <section id="operating-partners" className="scroll-mt-20 bg-white">
         <div className={`${W} py-16 md:py-20`}>
           <SectionHead title="Three operating partner roles" intro={section("operating-partners").intro} />
-          <div className="mt-12 overflow-x-auto">
+          <div className="relative mt-12 overflow-x-auto">
             <table className="w-full min-w-[760px] border-collapse text-left">
               <caption className="sr-only">The three E3 operating partner roles</caption>
               <thead>

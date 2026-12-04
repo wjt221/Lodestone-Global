@@ -26,7 +26,7 @@ const STATUS_LABEL = { active: "Active", development: "In development" } as cons
 export function StrategyTable() {
   const items = section("strategies").items;
   return (
-    <div className="overflow-x-auto">
+    <div className="relative overflow-x-auto">
       <table className="w-full min-w-[720px] border-collapse text-left">
         <caption className="sr-only">Lodestone Capital investment strategies</caption>
         <thead>
@@ -169,7 +169,7 @@ export function CapitalHome() {
             intro="Lodestone Capital makes the investment decision. Lodestone Global and E3 contribute what they know about governance and operations, where relevant and where the company wants it."
             tone="dark"
           />
-          <div className="mt-12 overflow-x-auto">
+          <div className="relative mt-12 overflow-x-auto">
             <table className="w-full min-w-[820px] border-collapse text-left">
               <caption className="sr-only">Contribution of each Lodestone business at each stage of an investment</caption>
               <thead>

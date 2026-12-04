@@ -169,7 +169,7 @@ export default function Home() {
                 Client case studies <CtaArrow />
               </Link>
             </div>
-            <div className="mt-10 overflow-x-auto">
+            <div className="relative mt-10 overflow-x-auto">
               <table className="w-full min-w-[720px] border-collapse text-left">
                 <thead>
                   <tr className="border-b-2 border-ink text-sm text-slate">

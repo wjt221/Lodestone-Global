@@ -136,7 +136,7 @@ export default function BuildPage() {
               The right structure depends on your ownership, investors and objectives. Many private companies begin with an
               advisory board and formalise later.
             </p>
-            <div className="mt-10 overflow-x-auto">
+            <div className="relative mt-10 overflow-x-auto">
               <table className="w-full min-w-[680px] border-collapse bg-white text-left">
                 <thead>
                   <tr className="border-b-2 border-ink">

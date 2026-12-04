@@ -15,10 +15,11 @@ canonical origins, logos, CTAs and navigation.
 
 - On a business domain, `/` and that business's section slugs
   (`/approach`, `/membership`, ...) are rewritten to its base path.
-- A full page load of the prefixed form on its own domain
-  (`e3scale.com/e3-scale-network/approach`) is 308-redirected to the clean URL
-  (`e3scale.com/approach`). Client-side navigations are not redirected, so
-  internal links (which use the prefixed form) keep working everywhere.
+- The prefixed form on its own domain (`e3scale.com/e3-scale-network/approach`)
+  is 308-redirected to the clean URL (`e3scale.com/approach`). Internal links
+  use the prefixed form so they work on every domain; on the business's own
+  domain the client router follows the redirect and shows the clean URL
+  (verified in a browser).
 - On lodestoneglobal.com, `/lodestone-global` is 308-redirected to `/`.
 - Everything else is served on whichever domain the visitor is on. A visitor on
   e3scale.com who opens Lodestone Capital, About or Contact stays on

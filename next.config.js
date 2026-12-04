@@ -1,6 +1,10 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  // Render metadata in <head> for every visitor, not only known crawlers, so
+  // dynamic pages (e.g. /contact) never stream their title and description
+  // into the body.
+  htmlLimitedBots: /.*/,
   images: {
     remotePatterns: [
       {

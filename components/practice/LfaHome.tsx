@@ -42,7 +42,7 @@ export function OversightIllustration() {
           </div>
         ))}
       </dl>
-      <div className="grid gap-8 px-5 py-6 md:px-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-12">
+      <div className="relative grid gap-8 px-5 py-6 md:px-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-12">
         <div>
           <p className="text-sm font-medium">Where the wealth sits ($ millions)</p>
           <ul className="mt-4 space-y-3" aria-hidden="true">
@@ -56,7 +56,8 @@ export function OversightIllustration() {
               </li>
             ))}
           </ul>
-          <table className="sr-only">
+          <div className="sr-only">
+          <table>
             <caption>Hypothetical family balance sheet, $ millions</caption>
             <thead>
               <tr><th scope="col">Holding</th><th scope="col">Value ($M)</th><th scope="col">Share</th><th scope="col">Liquidity</th></tr>
@@ -67,6 +68,7 @@ export function OversightIllustration() {
               ))}
             </tbody>
           </table>
+          </div>
         </div>
         <div>
           <p className="text-sm font-medium">What the consolidated view shows</p>

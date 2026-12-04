@@ -8,9 +8,10 @@ import { practices } from "@/lib/ecosystem-content";
  * - Business domains (e3scale.com, capital.lodestoneglobal.com,
  *   lodestonefamilyadvisors.com) serve their business at the root: "/" and
  *   clean paths like "/approach" are rewritten to the business's base path.
- *   A full page load of the prefixed form ("/e3-scale-network/approach") is
- *   redirected to the clean URL, which is also the canonical URL. Client-side
- *   navigations are not redirected, so internal links keep working.
+ *   The prefixed form ("/e3-scale-network/approach") is redirected to the
+ *   clean URL, which is also the canonical URL. Client-side navigations
+ *   follow the redirect, so internal links that use the prefixed form work
+ *   and end on the clean URL.
  * - On lodestoneglobal.com, "/lodestone-global" redirects to "/".
  * - Every other page (other businesses, About, Contact, Research, Insights)
  *   is served on whichever domain the visitor is on, so moving between
@@ -32,13 +33,9 @@ const BUSINESS_SECTIONS: Record<Exclude<BusinessId, "global">, Set<string>> = {
   lfa: new Set(practices.lfa.sections.map((s) => s.id)),
 };
 
-function isDocumentRequest(req: NextRequest) {
-  return (
-    req.method === "GET" &&
-    !req.headers.get("rsc") &&
-    !req.headers.get("next-router-prefetch") &&
-    !req.nextUrl.searchParams.has("_rsc")
-  );
+/** Only page reads are redirected; Next strips RSC markers before middleware, and its router follows the redirect to the clean URL. */
+function isRead(req: NextRequest) {
+  return req.method === "GET" || req.method === "HEAD";
 }
 
 function withRobots(res: NextResponse, indexable: boolean) {
@@ -56,8 +53,8 @@ export function middleware(req: NextRequest) {
 
   if (brand && brand !== "global") {
     const base = BUSINESSES[brand].basePath;
-    // Prefixed form on the business's own domain: send full page loads to the clean URL.
-    if ((path === base || path.startsWith(base + "/")) && isDocumentRequest(req) && known) {
+    // Prefixed form on the business's own domain: redirect to the clean URL.
+    if ((path === base || path.startsWith(base + "/")) && isRead(req) && known) {
       const url = req.nextUrl.clone();
       url.pathname = path.slice(base.length) || "/";
       return withRobots(NextResponse.redirect(url, 308), indexable);
@@ -71,7 +68,7 @@ export function middleware(req: NextRequest) {
     }
   }
 
-  if (known === "global" && path === BUSINESSES.global.basePath && isDocumentRequest(req)) {
+  if (known === "global" && path === BUSINESSES.global.basePath && isRead(req)) {
     const url = req.nextUrl.clone();
     url.pathname = "/";
     return withRobots(NextResponse.redirect(url, 308), indexable);
