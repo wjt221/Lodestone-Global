@@ -11,6 +11,7 @@ import { BuyReportButton } from "@/components/BuyReportButton";
 import { FreeSampleForm } from "@/components/FreeSampleForm";
 import { breadcrumbJsonLd, surveyDatasetJsonLd } from "@/lib/seo";
 import { reportEditions, latestEdition, licenseNote, surveyHighlights } from "@/lib/reports";
+import { Icon } from "@/components/ui/Icon";
 
 export const metadata: Metadata = {
   title: "Board Compensation Research",
@@ -31,11 +32,11 @@ export default function ResearchPage() {
       <JsonLd data={[breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Insights", path: "/insights" }, { name: "Board Compensation Research", path: "/research" }]), surveyDatasetJsonLd()]} />
       <Header />
       <main id="main">
-        <section className="bg-[#e8eff5] pt-[4.25rem] text-[#10243a]">
+        <section className="bg-[#e8eff5] text-[#10243a]">
           <Container className="py-12 md:py-20">
             <div className="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-[#b7c7d5] pb-4 text-sm">
               <span>Research / Board compensation</span>
-              <Link href="#editions" className="underline underline-offset-4">Browse past editions ↓</Link>
+              <Link href="#editions" className="underline underline-offset-4">Browse past editions</Link>
             </div>
             <ReportCartNotice />
             <div className="grid items-center gap-10 lg:grid-cols-[1fr_1fr] lg:gap-16">
@@ -76,7 +77,7 @@ export default function ResearchPage() {
             </ul>
           </Container>
         </section>
-        <section className="border-t border-[#d5dde5] bg-white py-10 md:py-14"><Container className="flex flex-wrap items-center justify-between gap-6"><div><h2 className="text-2xl font-medium tracking-tight md:text-3xl">Need a custom compensation benchmark?</h2><p className="mt-2 max-w-xl text-[#526478]">Talk to us about company-specific research or enterprise licensing.</p></div><Link href="/contact" className="btn-primary">Contact us <span aria-hidden="true">↗</span></Link></Container></section>
+        <section className="border-t border-[#d5dde5] bg-white py-10 md:py-14"><Container className="flex flex-wrap items-center justify-between gap-6"><div><h2 className="text-2xl font-medium tracking-tight md:text-3xl">Need a custom compensation benchmark?</h2><p className="mt-2 max-w-xl text-[#526478]">Talk to us about company-specific research or enterprise licensing.</p></div><Link href="/contact" className="btn-primary">Contact us <span aria-hidden="true"> <Icon name="arrow-right" size={16} className="inline-block" /></span></Link></Container></section>
       </main>
       <Footer />
     </>

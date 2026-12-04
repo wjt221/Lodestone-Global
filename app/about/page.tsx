@@ -4,24 +4,23 @@ import { Footer } from "@/components/Footer";
 import { Section } from "@/components/Section";
 import { Container } from "@/components/Container";
 import { SectionHeading } from "@/components/SectionHeading";
-import { BackgroundPhoto } from "@/components/BackgroundPhoto";
-import { EcosystemFlywheel } from "@/components/EcosystemFlywheel";
+import { Ecosystem } from "@/components/Ecosystem";
 import { Leadership } from "@/components/Leadership";
-import { photos } from "@/components/photos";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbJsonLd, personJsonLd } from "@/lib/seo";
 import { CONTACT, leadership } from "@/lib/content";
+import { canonicalUrl } from "@/lib/businesses";
 
 export const metadata: Metadata = {
   title: { absolute: "About Us | Lodestone" },
   description:
     "Lodestone brings together governance, operating leadership, investment capital and family wealth advice for entrepreneurs and their families throughout their lives.",
-  alternates: { canonical: "/about" },
+  alternates: { canonical: canonicalUrl("/about") },
   openGraph: {
     title: "About Lodestone",
     description:
       "An integrated practice for entrepreneurial owners and families, coordinating governance, operating support, capital, and family wealth.",
-    url: "/about",
+    url: canonicalUrl("/about"),
   },
 };
 
@@ -40,15 +39,13 @@ export default function AboutPage() {
       <Header />
       <main id="main">
         {/* MASTHEAD */}
-        <section className="relative overflow-hidden pt-[4.25rem] text-ivory">
-          <BackgroundPhoto src={photos.aboutMasthead.src} alt={photos.aboutMasthead.alt} priority overlayClassName="bg-navy/85" />
-          <Container className="relative z-10 flex flex-col gap-6 py-24 md:py-28">
-            
-            <h1 className="max-w-3xl font-serif text-display-1 font-semibold text-ivory">
-              A relationship for the journey of ownership.
-            </h1>
-            <p className="max-w-2xl font-sans text-lg leading-relaxed text-ivory/80">
-              We help entrepreneurs become better owners, investors and stewards. Wherever you are in that journey, Lodestone connects you with the people, expertise and capital to help you make the decisions that matter.
+        <section className="bg-navy text-white">
+          <Container className="py-14 md:py-20">
+            <p className="text-[0.95rem] font-medium text-accent-global-soft">About Lodestone</p>
+            <h1 className="mt-4 max-w-[20ch] font-serif text-display-1">Four businesses built around the private company owner.</h1>
+            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-on-navy">
+              Lodestone began in {CONTACT.founded} as a board advisory firm. Today it brings together governance, operating partnership,
+              investment capital and family wealth advice, each offered through a separate business and each available on its own.
             </p>
           </Container>
         </section>
@@ -57,7 +54,7 @@ export default function AboutPage() {
         <Section tone="light">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-4">
-              <SectionHeading title="Built around the entrepreneur" />
+              <SectionHeading title="Why one firm has four businesses" />
             </div>
             <div className="flex flex-col gap-6 lg:col-span-8">
               <p className="max-w-2xl font-sans text-[1.05rem] leading-relaxed text-charcoal/75">
@@ -70,7 +67,7 @@ export default function AboutPage() {
           </div>
         </Section>
 
-        <EcosystemFlywheel />
+        <Ecosystem id="ecosystem" tone="paper" title="How the four businesses relate" />
 
         {/* HOW WE WORK */}
         <Section tone="light">
@@ -99,7 +96,7 @@ export default function AboutPage() {
           </div>
         </Section>
       </main>
-      <Footer ecosystem />
+      <Footer />
     </>
   );
 }

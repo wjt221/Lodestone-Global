@@ -35,7 +35,7 @@ export default function PrivacyPage() {
     <>
       <Header />
       <main id="main">
-        <section className="bg-navy pt-[4.25rem] text-ivory">
+        <section className="bg-navy text-ivory">
           <div className="mx-auto w-full max-w-container px-6 md:px-10 lg:px-16">
             <div className="flex flex-col gap-4 py-16 md:py-20">
               

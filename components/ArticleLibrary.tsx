@@ -2,6 +2,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import type { ArticleMeta } from "@/lib/articles";
+import { Icon } from "@/components/ui/Icon";
 
 function Card({a,featured=false}:{a:ArticleMeta;featured?:boolean}){
  return <Link href={"/insights/"+a.slug} className={`group flex flex-col gap-4 ${featured?"md:col-span-2":""}`}>
@@ -9,7 +10,7 @@ function Card({a,featured=false}:{a:ArticleMeta;featured?:boolean}){
  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-[#526478]"><span>{a.category}</span><time dateTime={a.date}>{new Date(a.date+"T12:00:00Z").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric",timeZone:"UTC"})}</time><span>{a.archiveEntry?"From the archive":a.minutesToRead+" min read"}</span></div>
  <h2 className={`font-normal leading-tight tracking-[-.035em] group-hover:underline ${featured?"text-3xl md:text-4xl":"text-2xl"}`}>{a.title}</h2>
  <p className="line-clamp-3 text-base leading-relaxed text-[#526478]">{a.summary}</p>
- <span className="mt-auto text-base font-medium">Read article ↗</span>
+ <span className="mt-auto text-base font-medium">Read article <Icon name="arrow-right" size={16} className="inline-block" /></span>
  </Link>;
 }
 export function ArticleLibrary({articles}:{articles:ArticleMeta[]}){

@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Insight } from "@/lib/content";
 import { isImageAvailable } from "@/lib/localImage";
 import { SafePhoto } from "./SafePhoto";
+import { Icon } from "@/components/ui/Icon";
 
 /**
  * Photo-led insight cards.
@@ -88,7 +89,7 @@ function Card({ item, feature = false }: { item: Insight; feature?: boolean }) {
         <div className="mt-1 flex items-baseline gap-4">
           <span className="font-sans text-[0.85rem] text-navy card-link">
             {item.cta}
-            {external ? " ↗" : " →"}
+            {" "}<Icon name={external ? "arrow-up-right" : "arrow-right"} size={14} className="inline-block" />
           </span>
           {item.date && (
             <span className="font-sans text-[0.75rem] text-charcoal/70">{item.date}</span>

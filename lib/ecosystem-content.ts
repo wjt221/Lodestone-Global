@@ -13,17 +13,17 @@ export const practices:Record<PracticeId,Practice> = {
       "height": 497
     },
     "photo": "scale",
-    "headline": "Unlock the potential of your business.",
-    "lead": "An invitation-only community of business owners, backed by accomplished operating leaders, specialist expertise and our proprietary Compass platform. We partner with management to scale rapidly and sustainably, with economics aligned to the value we create together.",
-    "problemTitle": "The cost of figuring it out alone.",
-    "problem": "Your team may get there on its own. But the journey takes longer, the founder stays deeply involved, and the risks of expensive mistakes are greater. E3 brings experience from people who have faced those decisions before, access to expertise that would be difficult to hire, and a disciplined system for turning ambition into results.",
-    "cta": "Explore membership",
+    "headline": "Build a more valuable business. Become a better owner.",
+    "lead": "E3 combines accomplished operating partners, functional specialists, a carefully selected community of entrepreneurs and E3 Compass, our value creation intelligence platform. We work alongside the CEO and management team to increase enterprise value, build a stronger leadership team and help the founder move from operating the business to owning it.",
+    "problemTitle": "Growth stalls when every important decision runs through the owner.",
+    "problem": "Many founder-led and family-owned companies reach the same point: the strategy lives in one person's head, the management team is not yet ready to carry more, and specialist expertise arrives too late or not at all. Your team may get there on its own, but it takes longer and the owner stays at the centre of everything. E3 puts people who have built and scaled businesses alongside your team, working on the business with you rather than handing over a report.",
+    "cta": "Explore E3 membership",
     "disclosure": "Membership and investment arrangements are subject to selection, diligence and separate agreements. Value creation is an objective, not a guarantee. Investment opportunities through affiliates are subject to separate terms and eligibility.",
     "sections": [
       {
         "id": "approach",
-        "title": "Our approach",
-        "intro": "We invest our time, reputation and expertise alongside the owner. Base fees are designed to cover delivery costs and overhead; our upside is tied to the value created, under the terms of each engagement.",
+        "title": "The E3 model",
+        "intro": "Envision, Execute, Expand: a value creation discipline run with management, not delivered to it. Membership fees are set to cover the cost of delivery; E3's upside depends on the enterprise value created, under the terms agreed with each member.",
         "items": [
           {
             "title": "Envision",
@@ -161,23 +161,27 @@ export const practices:Record<PracticeId,Practice> = {
       {
         "id": "membership",
         "title": "Membership",
-        "intro": "We select businesses as investment partners, not simply customers. Each prospective member is considered by our Investment Committee against economic and cultural criteria.",
+        "intro": "We select members as partners, not customers. Each prospective member is considered by our Investment Committee on the economic opportunity, the quality of management and cultural alignment.",
         "items": [
           {
-            "title": "An investable business",
-            "body": "An attractive underlying business with credible potential to scale quickly and sustainably."
+            "title": "Economic opportunity",
+            "body": "An attractive underlying business with a credible path to materially higher enterprise value."
+          },
+          {
+            "title": "Management quality",
+            "body": "A CEO and leadership team who want to be challenged, can carry more responsibility and will own the plan."
           },
           {
             "title": "A value creation thesis",
             "body": "A clear, evidence-based view of how our partnership could materially improve the business."
           },
           {
-            "title": "Character and contribution",
-            "body": "Integrity, humility, respect, coachability and a genuine desire to contribute to the community. We have no place for people who mistreat others."
+            "title": "Cultural alignment",
+            "body": "Integrity, humility, respect and a genuine desire to contribute to the community. We have no place for people who mistreat others."
           },
           {
             "title": "Purpose",
-            "body": "Owners who want to unlock the potential of their people and business, and do something good in the world."
+            "body": "Owners who want to develop their people, build an enduring business and do something good in the world."
           }
         ]
       }
@@ -193,11 +197,11 @@ export const practices:Record<PracticeId,Practice> = {
       "height": 300
     },
     "photo": "compound",
-    "headline": "Investing with an owner’s perspective.",
-    "lead": "Lodestone Capital invests across private equity, real estate and alternative strategies. Our investment approach is rooted in proprietary relationships, operating expertise, disciplined governance and a long-term perspective.",
-    "problemTitle": "An investment platform built around relationships.",
-    "problem": "Our ecosystem brings us close to businesses and their owners. It gives us a perspective on opportunities that cannot always be gained through a conventional transaction process, and capabilities that extend beyond providing capital.",
-    "cta": "Contact Lodestone Capital",
+    "headline": "Investing with the advantage of operating expertise.",
+    "lead": "Lodestone Capital invests in private businesses, real estate and alternative strategies. Relationships with business owners, the governance capability of Lodestone Global and the operating partners of E3 give us a deeper understanding of an opportunity before we invest, and more to contribute after.",
+    "problemTitle": "Capital is rarely the scarce ingredient. Understanding the business is.",
+    "problem": "Our work with owners brings us close to businesses long before a transaction. That familiarity lets us underwrite with more context, move quickly when timing matters and support management with governance and operating capability, not only a check.",
+    "cta": "Discuss an investment opportunity",
     "disclosure": "For informational purposes only. Not an offer to sell or solicitation to purchase securities. Strategies may be subject to development, availability, eligibility and definitive offering documents. Investing involves risk, including loss of principal. No investment outcome is assured.",
     "sections": [
       {
@@ -273,11 +277,11 @@ export const practices:Record<PracticeId,Practice> = {
       "height": 650
     },
     "photo": "steward",
-    "headline": "More time for the life you want to live.",
-    "lead": "A boutique, investment-led family office for entrepreneurial families. We bring clarity to the complexity of your wealth, provide experienced investment judgment and coordinate the people who advise you, so you can focus on what matters most.",
-    "problemTitle": "Who is looking after the whole picture?",
+    "headline": "Your family's wealth. One dedicated investment office.",
+    "lead": "You have built significant wealth. Managing it should not become another full-time job. We provide entrepreneurial families with dedicated investment leadership, independent oversight and coordination across their entire financial ecosystem.",
+    "problemTitle": "Who is responsible for the whole picture?",
     "problem": "You may have several wealth managers, private investments, operating businesses, accountants and attorneys. Each knows a part of your financial world. Few are responsible for how it all fits together. We act as your outsourced investment office, working alongside your family’s CFO and existing advisors to bring the same discipline to your wealth that you brought to building your business.",
-    "cta": "Begin a private conversation",
+    "cta": "Arrange a private conversation",
     "disclosure": "Lodestone Family Advisors, LLC is an SEC-registered investment adviser. Registration does not imply a particular level of skill or training. Advisory services are subject to a written agreement. Affiliated businesses are optional, separately engaged and may create conflicts disclosed to clients. Investment decisions involve risk; no outcome is guaranteed. Legal and tax advice is provided by qualified external professionals.",
     "sections": [
       {
@@ -374,7 +378,7 @@ export const practices:Record<PracticeId,Practice> = {
       },
       {
         "id": "trust-estate",
-        "title": "Trust & estate planning",
+        "title": "Trust & estate coordination",
         "intro": "Help families bring their ownership, estate and investment structures into alignment with their long-term intentions, working with qualified legal and tax professionals.",
         "items": [
           {
@@ -408,8 +412,8 @@ export const practices:Record<PracticeId,Practice> = {
       },
       {
         "id": "how-we-work",
-        "title": "Our approach",
-        "intro": "A thoughtful, confidential process that starts with understanding your family and its circumstances, before we propose an advisory relationship.",
+        "title": "How we begin",
+        "intro": "A confidential process that starts with understanding your family and its circumstances, before we propose an advisory relationship.",
         "items": [
           {
             "title": "Introduction and conflicts clearance",
@@ -451,114 +455,3 @@ export const practices:Record<PracticeId,Practice> = {
     ]
   }
 };
-export const sharedNavigation:[string,[string,string][]][] = [
-  [
-    "Lodestone Global",
-    [
-      [
-        "Build Your Board",
-        "/build"
-      ],
-      [
-        "Board Advisory & Optimization",
-        "/governance-advisory"
-      ],
-      [
-        "Board Compensation & Research",
-        "/research"
-      ],
-      [
-        "Client Results",
-        "/case-studies"
-      ],
-      [
-        "Insights",
-        "/insights"
-      ]
-    ]
-  ],
-  [
-    "E3 Scale Network",
-    [
-      [
-        "Our approach",
-        "/e3-scale-network/approach"
-      ],
-      [
-        "Operating Partners",
-        "/e3-scale-network/operating-partners"
-      ],
-      [
-        "Functional expertise",
-        "/e3-scale-network/functional-expertise"
-      ],
-      [
-        "E3 Compass",
-        "/e3-scale-network/compass"
-      ],
-      [
-        "Member community & academy",
-        "/e3-scale-network/network"
-      ],
-      [
-        "Institutional partnerships",
-        "/e3-scale-network/institutional-partnerships"
-      ],
-      [
-        "Membership",
-        "/e3-scale-network/membership"
-      ]
-    ]
-  ],
-  [
-    "Lodestone Capital",
-    [
-      [
-        "Investment philosophy",
-        "/lodestone-capital/philosophy"
-      ],
-      [
-        "Investment strategies",
-        "/lodestone-capital/strategies"
-      ],
-      [
-        "Selected transactions",
-        "/lodestone-capital/announcements"
-      ]
-    ]
-  ],
-  [
-    "Lodestone Family Advisors",
-    [
-      [
-        "Who we serve",
-        "/family-advisors/who-we-serve"
-      ],
-      [
-        "Outsourced Investment Office",
-        "/family-advisors/investment-office"
-      ],
-      [
-        "Private investment advisory",
-        "/family-advisors/private-investments"
-      ],
-      [
-        "Family office establishment",
-        "/family-advisors/family-office"
-      ],
-      [
-        "Trust & estate planning",
-        "/family-advisors/trust-estate"
-      ],
-      [
-        "Family governance",
-        "/family-advisors/family-governance"
-      ],
-      [
-        "Our approach",
-        "/family-advisors/how-we-work"
-      ]
-    ]
-  ]
-];
-export const businessHomes = ["/lodestone-global",practices.e3.href,practices.capital.href,practices.lfa.href] as const;

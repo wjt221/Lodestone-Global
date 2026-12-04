@@ -3,6 +3,9 @@
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
+import { Icon } from "@/components/ui/Icon";
+import { businessForPath } from "@/lib/businesses";
 import { getEditionBySlug, type ReportEdition } from "@/lib/reports";
 import { formatReportMoney, reportCartTotals, REPORT_TAX_RATE } from "@/lib/report-cart";
 
@@ -14,6 +17,8 @@ type CartContextValue = {
   remove: (slug: string) => void;
   open: () => void;
   notice: string;
+  /** False until the saved cart has been read on the client; avoids a 0 -> N flash. */
+  hydrated: boolean;
 };
 const CartContext = createContext<CartContextValue | null>(null);
 
@@ -35,12 +40,27 @@ export function useReportCart() {
 }
 
 function CartIcon() {
-  return <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" width="20" height="20" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M3 4h2l2.3 11h11l2-8H6"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg>;
+  return <Icon name="cart" size={20} />;
 }
 
+/**
+ * Shown only where buying research makes sense: always on /research, and on
+ * other Lodestone Global pages only once the visitor has something in the
+ * cart. Never on E3, Capital, Family Advisors or shared pages. The count is
+ * rendered only after the saved cart has been read, so it never changes
+ * during hydration.
+ */
 export function ReportCartTrigger() {
-  const {slugs,open} = useReportCart();
-  return <button type="button" onClick={open} aria-label={`Report cart, ${slugs.length} ${slugs.length === 1 ? "item" : "items"}`} className="inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap text-sm font-medium hover:underline sm:gap-2"><CartIcon/><span className="hidden sm:inline">Cart</span><span aria-hidden="true" className="flex h-5 min-w-5 items-center justify-center rounded-full bg-white px-1 text-[11px] text-[#10243a]">{slugs.length}</span></button>;
+  const {slugs,open,hydrated} = useReportCart();
+  const pathname = usePathname() || "/";
+  const onResearch = pathname === "/research" || pathname.startsWith("/research/");
+  const onGlobal = businessForPath(pathname) === "global";
+  if (!onResearch && !(onGlobal && hydrated && slugs.length > 0)) return null;
+  const label = hydrated ? `Report cart, ${slugs.length} ${slugs.length === 1 ? "item" : "items"}` : "Report cart";
+  return <button type="button" onClick={open} aria-label={label} className="inline-flex min-h-11 shrink-0 items-center gap-2 whitespace-nowrap px-2 text-sm font-medium hover:underline">
+    <CartIcon/><span className="hidden sm:inline">Reports</span>
+    <span aria-hidden="true" className={`flex h-5 min-w-5 items-center justify-center rounded-full bg-white px-1 text-[11px] text-ink transition-opacity ${hydrated ? "opacity-100" : "opacity-0"}`}>{hydrated ? slugs.length : 0}</span>
+  </button>;
 }
 
 export function ReportCartNotice() {
@@ -56,6 +76,7 @@ export function ReportCartProvider({children}:{children:ReactNode}) {
   const busy = useRef(false);
   const checking = useRef(false);
   const [notice,setNotice] = useState("");
+  const [hydrated,setHydrated] = useState(false);
   const [error,setError] = useState("");
   const dialogRef = useRef<HTMLDialogElement>(null);
 
@@ -76,6 +97,7 @@ export function ReportCartProvider({children}:{children:ReactNode}) {
   useEffect(()=>{
     function sync() { const current=readCart(); if(current){slugsRef.current=current;setSlugs(current);} }
     sync();
+    setHydrated(true);
     async function checkPayment(sessionId: string, returning = false) {
       if (checking.current) return;
       checking.current = true;
@@ -160,14 +182,14 @@ export function ReportCartProvider({children}:{children:ReactNode}) {
       setError(e instanceof Error ? e.message : "Checkout is temporarily unavailable. Please try again.");
     } finally { busy.current=false;setLoading(false); }
   }
-  return <CartContext.Provider value={{slugs,add,remove,open:()=>{setError("");setOpen(true);},notice}}>
+  return <CartContext.Provider value={{slugs,add,remove,open:()=>{setError("");setOpen(true);},notice,hydrated}}>
     {children}
     <dialog ref={dialogRef} aria-labelledby="report-cart-heading" onClose={()=>setOpen(false)} onClick={event=>{
       if(event.target===event.currentTarget){const bounds=event.currentTarget.getBoundingClientRect();if(event.clientX<bounds.left||event.clientX>bounds.right||event.clientY<bounds.top||event.clientY>bounds.bottom)setOpen(false);}
     }} className="fixed inset-y-0 left-auto right-0 m-0 h-[100dvh] max-h-none w-full max-w-[490px] overflow-hidden border-0 bg-white p-0 text-[#10243a] shadow-2xl backdrop:bg-[#07192b]/55">
       <div className="flex h-full flex-col">
-        <div className="flex items-start justify-between gap-4 border-b border-[#d5dde5] px-6 py-6 sm:px-8"><div><p className="text-sm text-[#526478]">Lodestone compensation research</p><h2 id="report-cart-heading" className="mt-1 text-3xl font-medium tracking-tight">Your cart <span className="text-xl font-normal text-[#526478]">({items.length})</span></h2></div><button type="button" aria-label="Close cart" onClick={()=>setOpen(false)} className="flex h-11 w-11 shrink-0 items-center justify-center border border-[#c5d1dc] text-2xl hover:bg-[#e8eff5]">×</button></div>
-        {items.length===0 ? <div className="flex flex-1 flex-col items-center justify-center gap-4 px-8 text-center"><CartIcon/><h3 className="text-2xl font-medium">Your cart is empty.</h3><p className="max-w-xs text-[#526478]">Select a report edition to get started.</p><Link href="/research#editions" onClick={()=>setOpen(false)} className="btn-primary">Browse reports</Link></div> : <>
+        <div className="flex items-start justify-between gap-4 border-b border-[#d5dde5] px-6 py-6 sm:px-8"><div><p className="text-sm text-[#526478]">Lodestone compensation research</p><h2 id="report-cart-heading" className="mt-1 text-3xl font-medium tracking-tight">Your cart <span className="text-xl font-normal text-[#526478]">({items.length})</span></h2></div><button type="button" aria-label="Close cart" onClick={()=>setOpen(false)} className="flex h-11 w-11 shrink-0 items-center justify-center border border-[#c5d1dc] hover:bg-[#e8eff5]"><Icon name="close" size={20}/></button></div>
+        {items.length===0 ? <div className="flex flex-1 flex-col items-center justify-center gap-4 px-8 text-center"><CartIcon/><h3 className="text-2xl font-medium">Your cart is empty.</h3><p className="max-w-xs text-[#526478]">Select a report edition to get started.</p><Link href="/research#editions" onClick={()=>setOpen(false)} className="inline-flex min-h-12 items-center gap-3 bg-ink px-6 font-medium text-white">Browse reports <Icon name="arrow-right"/></Link></div> : <>
           <div className="min-h-0 flex-1 overflow-y-auto px-6 sm:px-8">
             <ul className="divide-y divide-[#d5dde5]">{items.map(item=><li key={item.slug} className="flex items-start gap-4 py-5">
               <div className="flex h-16 w-20 shrink-0 items-center justify-center bg-[#e8eff5] p-1"><Image src={item.coverImage.url} alt="" width={item.coverImage.width} height={item.coverImage.height} className="max-h-full w-full object-contain"/></div>
@@ -178,7 +200,7 @@ export function ReportCartProvider({children}:{children:ReactNode}) {
           <div className="border-t border-[#d5dde5] bg-[#f4f7fa] px-6 py-5 sm:px-8">
             <dl className="space-y-2 text-sm"><div className="flex justify-between"><dt>Subtotal</dt><dd>{formatReportMoney(totals.subtotal)}</dd></div><div className="flex justify-between"><dt>Sales tax ({REPORT_TAX_RATE}%)</dt><dd>{formatReportMoney(totals.tax)}</dd></div><div className="mt-2 flex justify-between border-t border-[#c5d1dc] pt-3 text-lg font-semibold"><dt>Estimated total</dt><dd>{formatReportMoney(totals.total)}</dd></div></dl>
             {error&&<p role="alert" className="mt-3 text-sm leading-relaxed text-[#97332b]">{error}</p>}
-            <button type="button" disabled={loading} onClick={checkout} className="mt-5 flex min-h-[52px] w-full items-center justify-between bg-[#10243a] px-5 py-3 font-medium text-white hover:bg-[#42617a] disabled:opacity-60">{loading?"Opening checkout…":"Proceed to secure checkout"}<span aria-hidden="true">↗</span></button>
+            <button type="button" disabled={loading} onClick={checkout} className="mt-5 flex min-h-[52px] w-full items-center justify-between bg-[#10243a] px-5 py-3 font-medium text-white hover:bg-[#42617a] disabled:opacity-60">{loading?"Opening checkout…":"Proceed to secure checkout"}<Icon name="arrow-right"/></button>
             <p className="mt-3 text-xs leading-relaxed text-[#526478]">Payments are handled by Stripe. Secure PDF download links are emailed after payment is confirmed.</p>
             <button type="button" onClick={()=>setOpen(false)} className="mt-2 min-h-10 w-full text-sm font-medium underline underline-offset-4">Continue shopping</button>
           </div>

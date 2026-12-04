@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { Icon } from "@/components/ui/Icon";
 
 // Client names: live Lodestone homepage. Logo artwork: visually identified marks from company, university, supplier or press sources. Do not substitute client photographs. Preview only; obtain approved artwork, permission, and local copies before production. Null means no verified logo artwork yet.
 const clients: [string, string | null][] = [
@@ -125,22 +126,34 @@ const clients: [string, string | null][] = [
   ]
 ];
 
+/**
+ * Only artwork stored in this repository is displayed. Remote URLs above are
+ * kept as research notes for sourcing approved files, but are never requested:
+ * hotlinking third-party sites was slow, unreliable, and displayed copies whose
+ * use had not been approved. Clients without local artwork render as a
+ * consistent typographic wordmark.
+ */
 function ClientLogo({name,file,duplicate=false}:{name:string;file:string | null;duplicate?:boolean}){
- const [failed,setFailed]=useState(false);
- return <li className="flex h-[104px] w-[180px] shrink-0 items-center justify-center px-6 md:h-[116px] md:w-[215px] md:px-8">
- {failed || !file?<span className="text-center text-base font-medium leading-tight text-[#526478]">{name}</span>:<img src={file} alt={duplicate?"":name} decoding="async" onError={()=>setFailed(true)} className="max-h-[76px] w-full object-contain grayscale transition duration-300 hover:grayscale-0" />}
+ const local = file && file.startsWith("/") ? file : null;
+ return <li className="flex h-[64px] w-[168px] shrink-0 items-center justify-center px-5 md:w-[190px]">
+ {local
+   ? <img src={local} alt={duplicate?"":name} loading="lazy" decoding="async" width={150} height={56} className="max-h-[44px] w-auto max-w-full object-contain opacity-80 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0" />
+   : <span className="text-center font-serif text-[1.02rem] leading-tight text-slate" aria-hidden={duplicate||undefined}>{name}</span>}
  </li>;
 }
 export function ClientLogoBar(){
  const [paused,setPaused]=useState(false);
- return <section aria-label="Selected current and past clients" className="relative w-full border-b border-[#d5dde5] bg-white">
- <style>{`@keyframes lg-client-loop{from{transform:translateX(0)}to{transform:translateX(-50%)}} .lg-client-track{display:flex;width:max-content;animation:lg-client-loop 82s linear infinite;will-change:transform} .lg-client-viewport:hover .lg-client-track,.lg-client-viewport:focus-within .lg-client-track,.lg-client-track[data-paused=true]{animation-play-state:paused} .lg-client-viewport{overflow:hidden;mask-image:linear-gradient(to right,transparent,#000 2.5%,#000 97.5%,transparent)} @media(prefers-reduced-motion:reduce){.lg-client-track{animation:none;will-change:auto;display:block;width:100%}.lg-client-viewport{mask-image:none}.lg-client-original{flex-wrap:wrap;justify-content:center}.lg-client-copy,.lg-client-pause{display:none!important}}`}</style>
- <div className="lg-client-viewport w-full py-5">
+ return <section aria-label="Selected current and past clients" className="relative w-full border-b border-line bg-white">
+ <style>{`@keyframes lg-client-loop{from{transform:translateX(0)}to{transform:translateX(-50%)}} .lg-client-track{display:flex;width:max-content;animation:lg-client-loop 90s linear infinite} .lg-client-viewport:hover .lg-client-track,.lg-client-viewport:focus-within .lg-client-track,.lg-client-track[data-paused=true]{animation-play-state:paused} .lg-client-viewport{overflow:hidden;mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent)} @media(prefers-reduced-motion:reduce){.lg-client-track{animation:none;display:block;width:100%}.lg-client-viewport{mask-image:none}.lg-client-original{flex-wrap:wrap;justify-content:center}.lg-client-copy,.lg-client-pause{display:none!important}}`}</style>
+ <div className="mx-auto flex max-w-[1440px] items-center gap-6 px-5 md:px-10">
+ <p className="hidden shrink-0 text-sm font-medium text-slate lg:block">Selected clients</p>
+ <div className="lg-client-viewport min-w-0 flex-1 py-3">
  <div className="lg-client-track" data-paused={paused}>
  <ul className="lg-client-original flex shrink-0">{clients.map(([name,file])=><ClientLogo key={name} name={name} file={file}/>)}</ul>
  <ul aria-hidden="true" className="lg-client-copy flex shrink-0">{clients.map(([name,file])=><ClientLogo key={name} name={name} file={file} duplicate/>)}</ul>
  </div></div>
- <button type="button" onClick={()=>setPaused(x=>!x)} aria-label={paused?"Resume client logo animation":"Pause client logo animation"} className="lg-client-pause absolute bottom-1 right-3 flex h-8 min-w-8 items-center justify-center rounded bg-white/95 px-2 text-xs text-[#526478] shadow-sm opacity-70 hover:opacity-100 focus:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#10243a]"><span aria-hidden="true">{paused?"▶":"Ⅱ"}</span></button>
+ <button type="button" onClick={()=>setPaused(x=>!x)} aria-label={paused?"Resume client logo scrolling":"Pause client logo scrolling"} className="lg-client-pause flex h-10 w-10 shrink-0 items-center justify-center text-slate hover:text-ink"><Icon name={paused?"play":"pause"} size={16}/></button>
+ </div>
  </section>;
 }
 
@@ -222,17 +235,18 @@ export function ClientTestimonials(){
    const timer=window.setTimeout(()=>setActive(i=>(i+1)%quotes.length),duration);
    return ()=>window.clearTimeout(timer);
  },[active,paused,hover,focus,reduced,visible,q.quote]);
- return <section id="testimonials" ref={sectionRef} aria-label="Client testimonials" aria-roledescription="carousel" onMouseEnter={()=>setHover(true)} onMouseLeave={()=>setHover(false)} onFocusCapture={()=>setFocus(true)} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget))setFocus(false);}} className="relative isolate overflow-hidden bg-gradient-to-br from-[#07192b] via-[#10243a] to-[#25475f] text-white">
+ return <section id="testimonials" ref={sectionRef} aria-label="Client testimonials" aria-roledescription="carousel" onMouseEnter={()=>setHover(true)} onMouseLeave={()=>setHover(false)} onFocusCapture={()=>setFocus(true)} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget))setFocus(false);}} className="relative isolate overflow-hidden bg-ink text-white">
  <style>{`@keyframes lg-quote-in{from{opacity:0}to{opacity:1}} @media(prefers-reduced-motion:no-preference){.lg-quote-in{animation:lg-quote-in .25s ease-out both}}`}</style>
- <div className="mx-auto max-w-5xl px-8 py-10 text-center md:px-14 md:py-12">
+ <div className="mx-auto max-w-5xl px-6 py-12 text-center md:px-14 md:py-14">
  <div className="grid items-center">
  {quotes.map((item,i)=><figure key={i} aria-hidden={i!==active} className={`col-start-1 row-start-1 flex flex-col justify-center ${i===active?"lg-quote-in":"invisible pointer-events-none"}`}>
- <blockquote className="mx-auto max-w-4xl text-[clamp(1.2rem,2.1vw,1.85rem)] font-normal leading-[1.45] tracking-[-.02em]">“{item.quote}”</blockquote>
- <figcaption className="mt-5"><p className="text-base font-medium">{item.name}</p></figcaption>
+ <blockquote className="mx-auto max-w-4xl font-serif text-[clamp(1.25rem,2.1vw,1.75rem)] font-normal leading-[1.4]">“{item.quote}”</blockquote>
+ <figcaption className="mt-5 text-[0.95rem]"><p className="font-medium">{item.name}</p>{(item.role||item.source==="Google review")&&<p className="mt-1 text-on-navy">{item.role||"Google review"}</p>}</figcaption>
  </figure>)}
  </div>
- <div className="mt-3 flex justify-center">
- <div className="flex flex-wrap items-center justify-center gap-2"><button type="button" onClick={()=>setActive(i=>(i+quotes.length-1)%quotes.length)} aria-label="Previous testimonial" className="grid h-8 w-8 place-items-center text-lg text-[#a8bdcf] hover:text-white focus-visible:outline focus-visible:outline-white">‹</button>{!reduced&&<button type="button" onClick={()=>setPaused(p=>!p)} aria-label={paused?"Resume testimonials":"Pause testimonials"} className="grid h-8 w-8 place-items-center text-sm text-[#a8bdcf] hover:text-white focus-visible:outline focus-visible:outline-white">{paused?"▶":"Ⅱ"}</button>}<button type="button" onClick={()=>setActive(i=>(i+1)%quotes.length)} aria-label="Next testimonial" className="grid h-8 w-8 place-items-center text-lg text-[#a8bdcf] hover:text-white focus-visible:outline focus-visible:outline-white">›</button></div>
+ <p className="sr-only" aria-live={paused||focus||reduced?"polite":"off"}>{`Testimonial ${active+1} of ${quotes.length}`}</p>
+ <div className="mt-4 flex justify-center">
+ <div className="flex flex-wrap items-center justify-center gap-2"><button type="button" onClick={()=>setActive(i=>(i+quotes.length-1)%quotes.length)} aria-label="Previous testimonial" className="grid h-11 w-11 place-items-center text-on-navy hover:text-white focus-visible:outline focus-visible:outline-white"><Icon name="chevron-left" size={20}/></button>{!reduced&&<button type="button" onClick={()=>setPaused(p=>!p)} aria-label={paused?"Resume testimonials":"Pause testimonials"} className="grid h-11 w-11 place-items-center text-on-navy hover:text-white focus-visible:outline focus-visible:outline-white"><Icon name={paused?"play":"pause"} size={16}/></button>}<button type="button" onClick={()=>setActive(i=>(i+1)%quotes.length)} aria-label="Next testimonial" className="grid h-11 w-11 place-items-center text-on-navy hover:text-white focus-visible:outline focus-visible:outline-white"><Icon name="chevron-right" size={20}/></button></div>
  </div>
  </div></section>;
 }
